@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "founder-validation",
+  "main": "worker/dist/worker.js",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": true,
+  "kv_namespaces": [
+    {
+      "binding": "FV_DATA",
+      "id": "07689d89fb9648d0be3c583a851f819a",
+      "preview_id": "07689d89fb9648d0be3c583a851f819a"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
+}

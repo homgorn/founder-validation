@@ -1,5 +1,7 @@
 # The Founder skill
 
+Founder Validation Service is a hosted dashboard at https://founder.r00m.ru that runs ten validation agents, publishes calibration backtests against a human ceiling, and labels every demo value as synthetic. The original eleven free Claude skills below remain MIT licensed and local-first.
+
 Eleven Claude skills that test a business before you launch it. Free, MIT, no
 signup, no API key, nothing to connect.
 

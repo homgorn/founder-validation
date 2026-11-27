@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Founder Validation - калибрированная проверка бизнес-идеи: 10 агентов, панель покупателей, публичные бэктесты и вердикт за минуты.">
+<title>Founder Validation - проверь идею, пока она дешёвая</title>
+<style>
+:root{
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-primary:#1c1917; --text-secondary:#78716c; --text-tertiary:#57534e; --text-inverse:#44403c;
+  --surface-base:#000000; --surface-muted:#ffffff; --surface-raised:#e4f6f2; --surface-strong:#f6faf8;
+  --brand:#047857; --brand-deep:#065f46; --brand-soft:#d1fae5; --line:#e7e5e4;
+  --xs:10px; --sm:11px; --md:12px; --lg:13px; --xl:14px; --2xl:15px; --3xl:16px; --4xl:17px;
+  --space-1:2px; --space-2:3px; --space-3:4px; --space-4:6px; --space-5:8px; --space-6:10px; --space-7:11px; --space-8:12px;
+  --radius-xs:3px; --radius-sm:4px; --radius-md:6px; --radius-lg:7px; --radius-xl:8px; --radius-2xl:10px;
+  --shadow-1: rgb(231 229 228) 0 0 0 1px inset;
+  --shadow-2: rgba(6,60,46,.06) 0 0 0 1px, rgba(6,60,46,.04) 0 2px 4px, rgba(6,60,46,.35) 0 20px 40px -16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface-muted);color:var(--text-primary);font:400 var(--xl)/20px var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+.center{text-align:center}
+.eyebrow{display:inline-block;font-size:var(--sm);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-deep);background:var(--surface-raised);border-radius:99px;padding:5px 12px}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(32px,5vw,54px);font-weight:600}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:600}
+h3{font-size:var(--3xl);font-weight:600}
+p{margin:0;color:var(--text-secondary)}
+.muted{color:var(--text-secondary)}
+.lead{font-size:var(--3xl);line-height:26px;color:var(--text-tertiary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface-muted);color:var(--text-primary);padding:10px 16px;border-radius:var(--radius-xl);font-size:var(--lg);font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--surface-strong);border-color:var(--brand-soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+.btn.primary:hover{background:#064e3b}
+.btn.lg{padding:13px 20px;font-size:var(--2xl)}
+.btn.ghost{background:transparent}
+section{padding:84px 0}
+.band{background:linear-gradient(135deg,#e4f6f2,#f0fbf7 45%,#d8efe8);position:relative;overflow:hidden}
+.band:before{content:"";position:absolute;inset:-40% -10%;background:radial-gradient(closest-side,rgba(5,150,105,.16),transparent 70%);filter:blur(30px);pointer-events:none}
+.band .wrap{position:relative}
+.dark{background:linear-gradient(140deg,#064e3b,#022c22);color:#fff}
+.dark p,.dark .muted{color:#c6f1df}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface-muted);border:1px solid var(--line);border-radius:var(--radius-2xl);padding:22px;box-shadow:var(--shadow-2)}
+.card.soft{background:var(--surface-strong);box-shadow:none}
+.card h3{margin-bottom:8px}
+.kicker{font-size:var(--sm);text-transform:uppercase;letter-spacing:.08em;color:var(--text-tertiary)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.02em}
+.logo i{display:grid;place-items:center;width:26px;height:26px;border-radius:var(--radius-md);background:var(--brand-deep);color:#fff;font-style:normal;font-size:var(--md)}
+.nav-links{display:flex;gap:22px;font-size:var(--lg);color:var(--text-tertiary)}
+.nav-links a:hover{color:var(--brand-deep)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+
+/* hero */
+.hero{padding:80px 0 0;text-align:center}
+.hero .lead{max-width:660px;margin:18px auto 26px}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mock{margin:54px auto 0;max-width:1040px;border-radius:var(--radius-2xl);background:var(--surface-muted);border:1px solid var(--line);box-shadow:var(--shadow-2);overflow:hidden;text-align:left}
+.mock .bar{height:34px;background:var(--surface-strong);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:5px;padding:0 12px}
+.mock .bar i{width:7px;height:7px;border-radius:50%;background:#d6d3d1}
+.mock .bar span{margin-left:12px;font-size:var(--xs);color:var(--text-tertiary)}
+.mock-body{display:grid;grid-template-columns:160px 1fr;min-height:330px}
+.mock-side{border-right:1px solid var(--line);padding:14px 10px;background:var(--surface-strong)}
+.mock-side div{font-size:var(--sm);padding:7px 9px;border-radius:var(--radius-md);color:var(--text-tertiary)}
+.mock-side div.on{background:var(--brand-soft);color:var(--brand-deep);font-weight:600}
+.mock-main{padding:18px}
+.mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.mock-kpi{border:1px solid var(--line);border-radius:var(--radius-lg);padding:12px}
+.mock-kpi b{display:block;font-size:22px;letter-spacing:-.03em}
+.mock-kpi small{font-size:var(--xs);color:var(--text-tertiary)}
+.mock-chart{height:110px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.mock-chart i{flex:1;background:linear-gradient(180deg,var(--brand),var(--brand-soft));border-radius:3px 3px 0 0}
+.mock-chart i:nth-child(3n){background:linear-gradient(180deg,var(--brand-deep),var(--brand))}
+.mock-table{width:100%;font-size:var(--xs);color:var(--text-tertiary);margin-top:14px;border-collapse:collapse}
+.mock-table td{border-top:1px solid var(--line);padding:7px 4px}
+
+/* logos */
+.logos{padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.logos .wrap{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap}
+.logos span{font-size:var(--lg);font-weight:600;color:var(--text-tertiary);letter-spacing:.02em}
+
+/* big metric */
+.metric{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.metric b{font-size:clamp(70px,12vw,140px);line-height:.9;letter-spacing:-.06em;color:var(--brand-deep);font-weight:600}
+
+/* split with mockups */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.stack{display:grid;gap:16px}
+.mini{border:1px solid var(--line);border-radius:var(--radius-xl);background:#fff;padding:14px;box-shadow:var(--shadow-2)}
+.mini .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:var(--md)}
+.mini .row:first-child{border:0}
+.mini .row b{color:var(--brand-deep)}
+.checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:10px;font-size:var(--lg);color:var(--text-tertiary)}
+.checks li:before{content:"✓";color:var(--brand);font-weight:700}
+
+/* feature bands */
+.feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.phone{max-width:300px;margin:0 auto;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-2);padding:14px}
+.phone .top{height:18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.phone .line{height:9px;border-radius:99px;background:var(--surface-raised);margin:8px 0}
+.phone .line.short{width:60%}
+.phone .line.mid{width:80%}
+
+/* numbers */
+.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;text-align:center}
+.numbers b{display:block;font-size:clamp(30px,4vw,46px);letter-spacing:-.04em;color:var(--brand-deep)}
+.numbers small{font-size:var(--md);color:var(--text-tertiary)}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.quote{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-2xl);padding:22px;color:#fff}
+.quote p{color:#d1fae5;font-size:var(--lg)}
+.quote b{display:block;margin-top:14px;font-size:var(--md)}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.price{display:flex;flex-direction:column;gap:14px}
+.price b.amount{font-size:36px;letter-spacing:-.04em}
+.price ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:var(--lg);color:var(--text-tertiary)}
+.price ul li:before{content:"✓ ";color:var(--brand);font-weight:700}
+.price .btn{margin-top:auto}
+.price.feature{border-color:var(--brand);box-shadow:var(--shadow-2)}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--brand)}
+details[open] summary:after{content:"-"}
+details p{margin-top:12px;max-width:760px}
+
+/* final + footer */
+.final .wrap{text-align:center}
+footer{background:var(--surface-strong);border-top:1px solid var(--line);padding:46px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
+.foot-grid h4{font-size:var(--md);text-transform:uppercase;letter-spacing:.08em;color:var(--text-tertiary);margin-bottom:12px}
+.foot-grid a{display:block;font-size:var(--lg);color:var(--text-secondary);padding:4px 0}
+.foot-grid a:hover{color:var(--brand-deep)}
+.foot-bottom{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:var(--md);color:var(--text-tertiary);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.g4,.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.quotes,.price-grid,.foot-grid{grid-template-columns:1fr}.split,.metric,.feature{grid-template-columns:1fr}.nav-links{display:none}.mock-body{grid-template-columns:1fr}.mock-side{display:none}}
+@media(max-width:560px){section{padding:56px 0}.g2{grid-template-columns:1fr}.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><i>F</i> Founder Validation</a>
+    <nav class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#how">Как работает</a>
+      <a href="#calibration">Калибровка</a>
+      <a href="#pricing">Цены</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn ghost" href="/dashboard">Дашборд</a>
+      <a class="btn primary" href="#start">Проверить идею</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Калибрированная валидация бизнес-идей</span>
+    <h1 style="margin-top:18px">Проверь идею, пока она дешёвая.</h1>
+    <p class="lead">Founder Validation прогоняет идею через десять агентов, показывает возражения покупательских персон и считает вердикт по шкале 0-100. Публичные бэктесты честно сравнивают предсказание с человеческим потолком.</p>
+    <div class="hero-cta">
+      <a class="btn primary lg" href="#start">Запустить проверку</a>
+      <a class="btn lg" href="#calibration">Посмотреть калибровку</a>
+    </div>
+
+    <div class="mock" aria-label="Интерфейс дашборда Founder Validation">
+      <div class="bar"><i></i><i></i><i></i><span>founder.r00m.ru/dashboard</span></div>
+      <div class="mock-body">
+        <div class="mock-side"><div class="on">Обзор</div><div>Проекты</div><div>Пайплайн</div><div>Калибровка</div><div>Бенчмарки</div><div>Здоровье</div></div>
+        <div class="mock-main">
+          <div class="mock-kpis">
+            <div class="mock-kpi"><b>68</b><small>Вердикт, баллы из 100</small></div>
+            <div class="mock-kpi"><b>10</b><small>Агентов в пайплайне</small></div>
+            <div class="mock-kpi"><b>18.2</b><small>MAE, процентных пункта</small></div>
+          </div>
+          <div class="mock-chart"><i style="height:46%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:78%"></i><i style="height:54%"></i><i style="height:88%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:94%"></i><i style="height:58%"></i></div>
+          <table class="mock-table"><tr><td>Рынок</td><td>70</td><td>Конкуренция</td><td>52</td></tr><tr><td>Спрос</td><td>64</td><td>Экономика</td><td>58</td></tr><tr><td>Защита</td><td>48</td><td>Риск исполнения</td><td>55</td></tr></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logos" aria-label="Вертикали">
+  <div class="wrap">
+    <span>SaaS B2B</span><span>Маркетплейсы</span><span>Локальный бизнес</span><span>E-com DTC</span><span>Hardware</span>
+  </div>
+</section>
+
+<section>
+  <div class="wrap metric">
+    <div><b>10</b></div>
+    <div>
+      <h2>Один запуск. Десять независимых взглядов.</h2>
+      <p class="lead" style="margin-top:14px">Конкуренты, рынок, спрос, цена, экономика, операции, бренд, запуск, покупательская панель и финальный синтез. Каждый агент пишет только то, что может подтвердить источником.</p>
+      <ul class="checks"><li>Вердикт вычисляется кодом, а не пишется моделью</li><li>Каждое число имеет источник и дату</li><li>Демо-значения помечены как synthetic</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">01 / Обзор</span>
+      <h2 style="margin:12px 0 14px">Видишь слабые места до вложений.</h2>
+      <p class="lead">Факторы оценки, статус агентов и последние проекты собраны в одном экране. Нажал на строку - получил отчёт с вердиктом и планом на 30 дней.</p>
+      <ul class="checks"><li>Шесть экранов управления в одном дашборде</li><li>Живой и демо-режим без API-ключей</li><li>Адаптив под телефон и клавиатуру</li></ul>
+    </div>
+    <div class="stack">
+      <div class="mini"><div class="row"><b>Фактор</b><b>Балл</b></div><div class="row"><span>Рынок</span><b>70</b></div><div class="row"><span>Конкуренция</span><b>52</b></div><div class="row"><span>Спрос</span><b>64</b></div><div class="row"><span>Экономика</span><b>58</b></div></div>
+      <div class="mini"><div class="row"><b>Проект</b><b>Вердикт</b></div><div class="row"><span>Кофейня, Торонто</span><b>caution</b></div><div class="row"><span>B2B аналитика</span><b>go</b></div><div class="row"><span>DTC бренд</span><b>running</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap feature">
+    <div>
+      <span class="kicker">02 / Метод</span>
+      <h2 style="margin:12px 0 14px">Найди разрыв. Закрой разрыв. Следи за результатом.</h2>
+      <p class="lead">Агенты ищут жалобы покупателей в публичных отзывах, строят карту позиционирования и называют пустое место, которое можно занять. Затем панель покупателей проверяет новое предложение.</p>
+    </div>
+    <div class="mini" style="max-width:520px;margin:auto">
+      <div class="row"><b>Шаг</b><b>Результат</b></div>
+      <div class="row"><span>1. Идея одним абзацем</span><b>структура</b></div>
+      <div class="row"><span>2. 10 агентов параллельно</span><b>цитаты</b></div>
+      <div class="row"><span>3. Панель покупателей</span><b>возражения</b></div>
+      <div class="row"><span>4. UNIT-экономика</span><b>цифры</b></div>
+      <div class="row"><span>5. Синтез и вердикт</span><b>план на 30 дней</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <span class="kicker">03 / Независимые оценки</span>
+      <h2 style="margin:12px 0 14px">Одна идея - десять ответов.</h2>
+      <p class="lead">Вместо одного мнения модели вы получаете десять независимых взглядов: рынок, конкуренты, спрос, цена, маржа, ограничения, команда, поставщики, покупатели и финальный вердикт.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card soft"><span class="kicker">Покупатели</span><h3 style="margin:8px 0">50 персон</h3><p>SSR-протокол превращает свободный ответ в распределение вероятностей, а не в один уверенный балл.</p></div>
+      <div class="card soft"><span class="kicker">Экономика</span><h3 style="margin:8px 0">Чувствительность</h3><p>Цена -10%, объём -20%, затраты +15%. Три сценария считаются кодом до разговора с инвестором.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap feature">
+    <div class="stack">
+      <div class="phone" aria-label="Мобильный вид отчёта"><div class="top"></div><div class="line"></div><div class="line short"></div><div class="line mid"></div><div class="line"></div><div class="line short"></div></div>
+    </div>
+    <div>
+      <span class="kicker">04 / Возражения</span>
+      <h2 style="margin:12px 0 14px">Следи за каждым возражением покупателя.</h2>
+      <p class="lead">Панель не просто считает «купит - не купит». Она показывает, почему buyer проходит мимо, что его разворачивает и какую формулировку нужно изменить.</p>
+      <ul class="checks"><li>Темы возражений с цитатами и счётчиками</li><li>Карта пропущенных рабочих сценариев</li><li>Ценовая кривая: PMC, OPP, IPP, PME</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap center">
+    <span class="kicker">05 / Калибровка</span>
+    <h2 style="margin:14px auto">Публичная калибровка вместо обещаний.</h2>
+    <p class="lead" style="margin:0 auto 30px">Мы показываем ошибку предсказания и человеческий потолок рядом. Если честность - преимущество, она должна быть измеримой.</p>
+    <div class="grid g3">
+      <div class="card"><span class="kicker">MAE панели</span><h3 style="margin:8px 0">18.2 п.п.</h3><p>Средняя ошибка предсказания buy rate</p></div>
+      <div class="card"><span class="kicker">Human ceiling</span><h3 style="margin:8px 0">12.4 п.п.</h3><p>Та же задача, вторая человеческая панель</p></div>
+      <div class="card"><span class="kicker">Ранжирование</span><h3 style="margin:8px 0">87%</h3><p>Точность выбора лучшего варианта</p></div>
+    </div>
+    <p class="muted" style="margin-top:16px;font-size:var(--md)">Демонстрационные значения. Реальные записи добавляются через API после pre-sale или подключения платёжного провайдера.</p>
+  </div>
+</section>
+
+<section id="calibration">
+  <div class="wrap feature">
+    <div>
+      <span class="kicker">06 / Данные</span>
+      <h2 style="margin:12px 0 14px">Числа, а не настроение.</h2>
+      <p class="lead">Бэктест фиксируется до реального исхода. Каждая строка показывает predicted, actual и размер выборки. Строки без подтверждения помечаются как synthetic.</p>
+    </div>
+    <div class="mini" style="max-width:560px;margin:auto">
+      <div class="row"><b>Идея</b><b>Предсказано / реально</b></div>
+      <div class="row"><span>SaaS B2B</span><b>34% / 12%</b></div>
+      <div class="row"><span>Локальное кафе</span><b>67% / 41%</b></div>
+      <div class="row"><span>E-com DTC</span><b>28% / 19%</b></div>
+      <div class="row"><span>Все строки</span><b>synthetic</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center"><span class="kicker">07 / Масштаб</span><h2 style="margin:12px 0 30px">Цифры продукта без выдуманных задач.</h2></div>
+    <div class="numbers">
+      <div><b>10</b><small>агентов в пайплайне</small></div>
+      <div><b>5</b><small>вертикальных шаблонов</small></div>
+      <div><b>50</b><small>персон в панели по умолчанию</small></div>
+      <div><b>0</b><small>API-ключей для старта</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="center"><span class="kicker">08 / Подход</span><h2 style="margin:12px 0 30px;color:#fff">Команды, которые решают быстро.</h2></div>
+    <div class="quotes">
+      <div class="quote"><p>Вердикт вычисляется из чисел. Нельзя написать «profitable» руками и обойти проверку.</p><b>Детерминированная логика</b></div>
+      <div class="quote"><p>Каждое утверждение несёт URL источника и дату доступа. Проверка занимает секунды.</p><b>Проверяемые цитаты</b></div>
+      <div class="quote"><p>Калибровка публична. Ошибка видна рядом с человеческим потолком.</p><b>Измеримая честность</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="center"><span class="kicker">09 / Доступ</span><h2 style="margin:12px 0 8px">Простые условия.</h2><p>Стартовые цены - гипотеза, подтверждённая анализом рынка, но не реальными продажами.</p></div>
+    <div class="price-grid" style="margin-top:34px">
+      <div class="card price"><span class="kicker">Starter</span><b class="amount">0</b><p>Две быстрые проверки в месяц.</p><ul><li>Viability score</li><li>Короткий отчёт</li><li>Список блокирующих факторов</li></ul><a class="btn" href="#start">Начать бесплатно</a></div>
+      <div class="card price feature"><span class="kicker">Founder</span><b class="amount">49</b><p>Полный отчёт по одной идее.</p><ul><li>10 агентов и панель покупателей</li><li>Три направления разворота</li><li>План на 30 дней и PDF</li><li>Мониторинг 3 месяца</li></ul><a class="btn primary" href="#start">Проверить идею</a></div>
+      <div class="card price"><span class="kicker">Investor</span><b class="amount">499</b><p>Для разговора с инвестором.</p><ul><li>Всё из Founder</li><li>Питч-дек и инвестиционный мемо</li><li>Финансовая модель</li><li>Разбор возражений инвестора</li></ul><a class="btn" href="#start">Запросить</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap narrow">
+    <div class="center"><span class="kicker">10 / Вопросы</span><h2 style="margin:12px 0 24px">Всё по полочкам.</h2></div>
+    <details open><summary>Это реальные покупатели?</summary><p>Нет. Панель состоит из симулированных персон. Она хороша для поиска возражений, формулировок и сегментов, но не предсказывает конверсию. Buy rate следует читать как верхнюю границу и подтверждать предпродажей.</p></details>
+    <details><summary>Почему вердикт нельзя подделать?</summary><p>Финальный вердикт вычисляется кодом из входных чисел. Если данные отсутствуют, результат - Incomplete, а не optimistic guess.</p></details>
+    <details><summary>Нужны ли API-ключи?</summary><p>Для демо-режима нет. Для реальных данных о конкурентах и рынке нужны ключи соответствующих провайдеров. Все демо-значения помечены.</p></details>
+    <details><summary>Где запущен сервис?</summary><p>На поддомене founder.r00m.ru, на Cloudflare Worker с KV-хранилищем. Дашборд доступен по адресу /dashboard.</p></details>
+    <details><summary>Это финансовый или юридический совет?</summary><p>Нет. Сервис показывает, что проверить и где. Разрешения, налоги и структуру подтверждает профи.</p></details>
+  </div>
+</section>
+
+<section class="band final" id="start">
+  <div class="wrap">
+    <span class="eyebrow">Начни с одного абзаца</span>
+    <h2 style="margin:16px auto">Сначала проверь. Потом трать.</h2>
+    <p class="lead" style="margin:14px auto 26px">Создай проект, запусти десять агентов и получи вердикт с планом на 30 дней.</p>
+    <a class="btn primary lg" href="/dashboard">Открыть дашборд</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="#top"><i>F</i> Founder Validation</a><p style="margin-top:12px">Калибрированная проверка бизнес-идей на границе сети.</p></div>
+      <div><h4>Продукт</h4><a href="#features">Возможности</a><a href="#how">Как работает</a><a href="#calibration">Калибровка</a><a href="#pricing">Цены</a></div>
+      <div><h4>Ресурсы</h4><a href="/dashboard">Дашборд</a><a href="/api/v1/agents">Агенты</a><a href="/api/v1/calibration">API калибровки</a><a href="/health">Здоровье</a></div>
+      <div><h4>Документы</h4><a href="/design.md">Дизайн-система</a><a href="/skill.md">Скилл</a><a href="/wiki/INDEX.md">Вики</a><a href="/llms.txt">LLM-индекс</a></div>
+    </div>
+    <div class="foot-bottom"><span>Founder Validation Service. Демо-значения помечены synthetic.</span><span>Обновлено 2026-11-27</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

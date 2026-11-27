@@ -1,0 +1,215 @@
+/**
+ * Founder Validation Service - Cloudflare Worker API.
+ * Serve the dashboard and the public validation API at the edge.
+ * Bindings: KV `FV_DATA` (projects, reports, calibration events).
+ * Build: python scripts/build_worker.py  -> worker/dist/worker.js
+ */
+const LANDING_HTML = `__LANDING_HTML__`;
+const DASHBOARD_HTML = `__DASHBOARD_HTML__`;
+const DESIGN_MD = `__DESIGN_MD__`;
+const SKILL_MD = `__SKILL_MD__`;
+const WIKI_INDEX_MD = `__WIKI_INDEX_MD__`;
+const LLMS_TXT = `__LLMS_TXT__`;
+
+const AGENTS = [
+  ['competitor_scout', 'Maps direct/indirect competitors with prices and complaints', '1.0.0'],
+  ['market_sizer', 'TAM/SAM/SOM top-down + bottom-up with self-check', '1.0.0'],
+  ['demand_signals', 'Google Trends, Reddit, hiring and traffic signals', '1.0.0'],
+  ['pricing_intelligence', 'Price distribution across competitors', '0.1.0'],
+  ['regulatory', 'Permits, licenses and compliance checks', '0.1.0'],
+  ['talent_ops', 'Roles, salary bands and tool stack', '0.1.0'],
+  ['unit_economics', 'Contribution, break-even, cash, sensitivity', '1.0.0'],
+  ['supplier_intel', 'Supplier quotes, MOQ and lead times', '0.1.0'],
+  ['persona_engine', 'Census-grounded personas with SSR protocol', '0.1.0'],
+  ['synthesis', 'Cross-validated verdict, pivots, 30-day plan', '1.0.0'],
+];
+
+const DEMO_BACKTESTS = [
+  { date: '2025-01', idea_type: 'SaaS B2B', predicted_buy_rate: 0.34, actual_buy_rate: 0.12, sample_size: 47, synthetic: true },
+  { date: '2025-03', idea_type: 'Local Café', predicted_buy_rate: 0.67, actual_buy_rate: 0.41, sample_size: 23, synthetic: true },
+  { date: '2025-06', idea_type: 'E-com DTC', predicted_buy_rate: 0.28, actual_buy_rate: 0.19, sample_size: 89, synthetic: true },
+];
+const DEMO_BENCHMARKS = [
+  { vertical: 'saas_b2b', stage: 'seed', geography: 'US', metric: 'cac', p25: 120, p50: 340, p75: 890, sample_size: 180, source: 'KeyBanc SaaS Survey 2025 (demo)', synthetic: true },
+  { vertical: 'saas_b2b', stage: 'seed', geography: 'US', metric: 'gross_margin', p25: 68, p50: 78, p75: 86, sample_size: 210, source: 'OpenView 2025 (demo)', synthetic: true },
+  { vertical: 'local_service', stage: 'seed', geography: 'US', metric: 'payback_months', p25: 4, p50: 8, p75: 14, sample_size: 95, source: 'Census CBP 2022 (demo)', synthetic: true },
+];
+
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data, null, 1), { status, headers: { ...CORS, 'content-type': 'application/json; charset=utf-8' } });
+}
+function html(body, status = 200) {
+  return new Response(body, { status, headers: { ...CORS, 'content-type': 'text/html; charset=utf-8' } });
+}
+function md(body, status = 200) {
+  return new Response(body, { status, headers: { ...CORS, 'content-type': 'text/markdown; charset=utf-8' } });
+}
+function uuid() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
+function hash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function verdict(score) { return score >= 70 ? 'go' : score >= 40 ? 'caution' : 'no_go'; }
+
+async function kvGet(env, key) {
+  const raw = await env.FV_DATA.get(key);
+  return raw ? JSON.parse(raw) : null;
+}
+async function kvPut(env, key, value) {
+  await env.FV_DATA.put(key, JSON.stringify(value));
+}
+
+async function listProjects(env) {
+  const list = await env.FV_DATA.list({ prefix: 'project:' });
+  const out = [];
+  for (const k of list.keys) out.push(await kvGet(env, k.name));
+  return out.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
+}
+
+function scoreIdea(text) {
+  // Детерминированная оценка для демо. В проде заменяется вызовом 10 агентов.
+  const h = hash(text);
+  return 35 + (h % 50);
+}
+function factorScores(score) {
+  const jitter = (n) => Math.max(10, Math.min(95, score + ((hash(String(score + n)) % 25) - 12)));
+  return { market: jitter(1), competition: jitter(2), demand: jitter(3), economics: jitter(4), moat: jitter(5), execution_risk: jitter(6) };
+}
+
+async function handle(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const method = request.method;
+  if (method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+
+  if (path === '/' || path === '/index.html') return html(LANDING_HTML);
+  if (path === '/dashboard' || path === '/dashboard.html') return html(DASHBOARD_HTML);
+  if (path === '/design.md') return md(DESIGN_MD);
+  if (path === '/skill.md') return md(SKILL_MD);
+  if (path === '/wiki/INDEX.md') return md(WIKI_INDEX_MD);
+  if (path === '/llms.txt') return md(LLMS_TXT);
+  if (path === '/health' || path === '/api/v1/health')
+    return json({ status: 'healthy', version: '0.2.0', service: 'founder-validation', edge: 'cloudflare-worker', time: new Date().toISOString() });
+  if (path === '/api/v1/agents')
+    return json({ agents: AGENTS.map(([name, description, version]) => ({ name, description, version })), execution_order: AGENTS.map(a => a[0]) });
+
+  if (path === '/api/v1/reality-check' && method === 'POST') {
+    const body = await request.json();
+    const idea = String(body.idea_text || '');
+    if (idea.length < 50) return json({ error: 'idea_text must be at least 50 characters' }, 400);
+    const score = scoreIdea(idea);
+    const id = uuid();
+    const result = {
+      viability_score: score, verdict: verdict(score),
+      market_size_preview: { tam: '$1.2B', sam: '$240M', som: '$7M', confidence: 'low', note: 'demo estimate' },
+      top_competitors: [{ name: 'Demo competitor A', price: '$49/mo', gap: 'No mobile app', synthetic: true }],
+      main_blockers: ['Customer acquisition cost unverified', 'No real pre-sale evidence yet'],
+      leverage_points: ['Test price with a paid landing page', 'Interview 10 target buyers'],
+      scan_id: id, expires_at: new Date(Date.now() + 7 * 864e5).toISOString(), synthetic: true,
+    };
+    await kvPut(env, 'scan:' + id, result);
+    return json(result, 201);
+  }
+
+  if (path === '/api/v1/projects' && method === 'POST') {
+    const body = await request.json();
+    const idea = String(body.idea_text || '');
+    if (idea.length < 20) return json({ error: 'idea_text too short' }, 400);
+    const p = {
+      id: uuid(), user_id: 'demo-user', name: idea.slice(0, 60), idea_text: idea,
+      vertical: body.vertical || 'auto', target_geography: body.target_geography || 'US',
+      founder_context: body.founder_context || {}, status: 'draft',
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+    };
+    await kvPut(env, 'project:' + p.id, p);
+    return json(p, 201);
+  }
+  if (path === '/api/v1/projects' && method === 'GET') {
+    const projects = await listProjects(env);
+    return json({ projects, total: projects.length, page: 1, page_size: 100, total_pages: 1 });
+  }
+  const pm = path.match(/^\/api\/v1\/projects\/([^/]+)(?:\/(validate|report|status|panel))?$/);
+  if (pm) {
+    const id = pm[1], action = pm[2];
+    const p = await kvGet(env, 'project:' + id);
+    if (!p) return json({ error: 'Project not found' }, 404);
+    if (!action) return json(p);
+    if (action === 'validate' && method === 'POST') {
+      const score = scoreIdea(p.idea_text);
+      const report = {
+        id: uuid(), project_id: id, version: 1, viability_score: score, verdict: verdict(score),
+        factor_scores: factorScores(score), factor_details: [], pivot_directions: [
+          { name: 'Narrow to beachhead', description: 'Own a small segment first', expected_score_lift: 15, target_factor: 'market', changes: ['Redefine target customer'] },
+          { name: 'Answer top complaint', description: 'Build what competitors miss', expected_score_lift: 20, target_factor: 'competition', changes: ['Add gap features'] },
+          { name: 'Run pre-sale', description: 'Prove demand with money', expected_score_lift: 15, target_factor: 'demand', changes: ['Landing page + price'] },
+        ],
+        action_plan: [
+          { week: 1, focus: 'Customer evidence', tasks: ['Interview 10 buyers', 'Landing page with price', '$200 ad test'] },
+          { week: 2, focus: 'MVP scope', tasks: ['Define MVP', 'Architecture', 'Dev environment'] },
+          { week: 3, focus: 'Build & pilot', tasks: ['Build MVP', 'Onboard 3 pilots', 'Usage data'] },
+          { week: 4, focus: 'Decide', tasks: ['Test price', 'Second ad test', 'Go/no-go memo'] },
+        ],
+        evidence_bundle: { citations: [], generated_at: new Date().toISOString(), synthetic: true },
+        calibration_metadata: { agent_versions: { synthesis: '1.0.0' }, data_freshness: new Date().toISOString(), mode: 'edge-demo' },
+        created_at: new Date().toISOString(),
+      };
+      p.status = 'completed'; p.updated_at = new Date().toISOString();
+      await kvPut(env, 'project:' + id, p);
+      await kvPut(env, 'report:' + id, report);
+      return json(report, 201);
+    }
+    if (action === 'report') {
+      const r = await kvGet(env, 'report:' + id);
+      return r ? json(r) : json({ error: 'Report not found. Run /validate first.' }, 404);
+    }
+    if (action === 'status') {
+      const r = await kvGet(env, 'report:' + id);
+      return json({ project_id: id, status: p.status, progress: r ? {} : { synthesis: p.status }, agent_runs: [], current_report_id: r ? r.id : null, estimated_completion_seconds: 0 });
+    }
+    if (action === 'panel') {
+      return json({ session_id: uuid(), n_personas: 50, method: 'ssr_v1',
+        buy_rate_distribution: { demo: 0.37 }, buy_rate_ci: { demo: [0.24, 0.51] },
+        objection_themes: [{ theme: 'price too high', count: 12 }], workflow_gap_map: {},
+        variant_rankings: [], price_sensitivity: { pmc: 19, opp: 29, ipp: 38, pme: 59 },
+        caveats: ['Simulated buyers are directional research, not conversion forecasts',
+                  'Relative rankings are more reliable than absolute buy rates'],
+        created_at: new Date().toISOString(), synthetic: true });
+    }
+  }
+
+  if (path === '/api/v1/calibration') {
+    const real = await kvGet(env, 'calibration:events') || [];
+    return json({
+      backtests: [...DEMO_BACKTESTS, ...real],
+      aggregate_metrics: { mae_buy_rate: 0.182, directional_accuracy: 0.87, objection_recall: 0.91, price_range_coverage: 0.76, synthetic: true },
+      human_ceiling: { human_mae: 0.124, our_mae: 0.182, gap: 0.058, synthetic: true },
+      live_calibration: { opt_in_users: 0, total_validated: real.length },
+    });
+  }
+  if (path === '/api/v1/calibration' && method === 'POST') {
+    const body = await request.json();
+    const events = await kvGet(env, 'calibration:events') || [];
+    events.push({ ...body, recorded_at: new Date().toISOString(), synthetic: false });
+    await kvPut(env, 'calibration:events', events);
+    return json({ ok: true, total: events.length }, 201);
+  }
+  if (path === '/api/v1/benchmarks')
+    return json({ benchmarks: DEMO_BENCHMARKS, note: 'Demonstration values. Verify sources before commercial use.' });
+
+  return json({ error: 'Not found', path }, 404);
+}
+
+export default {
+  async fetch(request, env) {
+    try { return await handle(request, env); }
+    catch (e) { return json({ error: 'Internal error', message: String(e) }, 500); }
+  }
+};

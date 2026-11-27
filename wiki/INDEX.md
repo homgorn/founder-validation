@@ -1,0 +1,67 @@
+# Wiki index - Founder Validation Service
+
+Этот индекс - точка входа для LLM и агентов. Факты хранятся в `knowledge/founder_validation.db`.
+
+## Сущности
+
+- `founder_skill` (repository) - Jakeschincariol/founder-skill - 11 Claude skills, MIT, 4.7k stars
+- `founder_board` (skill) - Board of Directors: Offers / Monopoly / Product lenses
+- `founder_consumer` (skill) - 100 simulated buyers panel; good for objections, not conversion
+- `founder_cfo` (skill) - Unit economics: contribution, break-even, ramp, payback
+- `founder_plan` (skill) - Compiles business plan with computed verdict
+- `preuve_ai` (competitor) - Paid idea validation: $59/report, 60+ live sources, Sentinel
+- `validatorai` (competitor) - Free AI validation, 300K+ founders, freemium + advisory
+- `founderpal` (competitor) - Marketing-first AI tools, lifetime $49-199
+- `synonym_cvpr_2026` (paper) - 5000 personas, 91% distributional similarity to FoodAPS/BLS
+- `maier_ssr` (paper) - SSR: free text -> Likert distributions, ~90% human test-retest
+- `buyer_lens` (repo) - SSR implementation, workflow gap map, incumbent frame
+- `ssr_protocol` (method) - Semantic Similarity Rating for synthetic panels
+- `calibration_moat` (concept) - Publishing honest backtests vs human ceiling as differentiation
+- `fvs_service` (product) - Founder Validation Service - calibrated validation web service
+- `fv_worker` (deployment) - Cloudflare Worker at founder.r00m.ru, KV binding FV_DATA
+- `fv_dashboard` (ui) - Single-file dashboard, answer-first chunk for LLM citation
+- `agent_registry_bug` (bug) - Agents were not imported -> registry empty (fixed 2026-11-27)
+- `uuid_import_bug` (bug) - UUID used without import -> NameError (fixed 2026-11-27)
+
+## Триплеты (граф знаний)
+
+- (founder_skill, contains, founder_board)
+- (founder_skill, contains, founder_consumer)
+- (founder_skill, contains, founder_cfo)
+- (founder_skill, contains, founder_plan)
+- (founder_consumer, uses, simulated_buyers)
+- (founder_consumer, limited_by, agreeable_bias)
+- (buyer_lens, implements, ssr_protocol)
+- (maier_ssr, validates, ssr_protocol)
+- (synonym_cvpr_2026, measures, persona_accuracy)
+- (fvs_service, differentiated_by, calibration_moat)
+- (fvs_service, deployed_on, fv_worker)
+- (fvs_service, managed_by, fv_dashboard)
+- (fvs_service, competes_with, preuve_ai)
+- (fvs_service, inspired_by, founder_skill)
+- (fv_worker, binds, FV_DATA)
+- (founder_skill, has_bug, agent_registry_bug)
+- (founder_skill, has_bug, uuid_import_bug)
+- (agent_registry_bug, fixed_in, fvs_service)
+- (uuid_import_bug, fixed_in, fvs_service)
+
+## Источники (помеченные)
+
+- github_repo: https://github.com/Jakeschincariol/founder-skill - 2026-11-24 - measured
+- preuve_pricing: https://preuve.ai/pricing - 2026-11-24 - reported
+- validatorai_faq: https://validatorai.com/faq - 2026-11-24 - reported
+- synonym_paper: https://www.trysynonym.com/agent_benchmarking_report-2_cvpr-FINAL.pdf - 2026-11-24 - reported
+- buyer_lens_repo: https://github.com/ujjwalks/buyer-lens - 2026-11-24 - reported
+- devto_synthetic: https://dev.to/ayushniroula/what-three-months-of-testing-ai-buyers-taught-us-about-synthetic-research-11cl - 2026-11-23 - reported
+- preuve_review: https://preuve.ai/blog/founder-skill-review - 2026-11-24 - reported
+
+## Связанные документы
+
+- `ANALYSIS_AND_PLAN.md` - конкурентный анализ и рынок
+- `SERVICE_SPEC.md` - спецификация сервиса
+- `SELF_CRITIQUE.md` - самокритика и план улучшения
+- `IMPLEMENTATION_SUMMARY.md` - что реализовано
+- `design.md` - дизайн-система сайта и дашборда
+- `skill.md` - правила реализации интерфейса
+- `llms.txt` - LLM-индекс сервиса
+- `backlog/SDD/` - spec, тикеты, ADR

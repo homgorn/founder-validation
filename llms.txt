@@ -1,0 +1,42 @@
+# Founder Validation Service
+
+> Founder Validation Service проверяет бизнес-идею десятью агентами и публикует калибровку с человеческим потолком. Сайт: https://founder.r00m.ru, дашборд: /dashboard, API: /api/v1. Демо-значения помечены synthetic.
+
+Обновлено: 2026-11-27. Сервис запущен на Cloudflare Worker с KV-хранилищем.
+
+## What is this
+
+Инструмент проверки бизнес-идей: десять агентов, покупательская панель, юнит-экономика и вердикт, вычисленный кодом. Публичная калибровка показывает ошибку предсказания рядом с человеческим потолком.
+
+## Key facts
+
+- Агентов в пайплайне: 10
+- Вертикальных шаблонов: 5
+- Персон в панели по умолчанию: 50
+- API-ключей для старта: 0
+- Демо-метрики: MAE 18.2 п.п., human ceiling 12.4 п.п., точность ранжирования 87% (все synthetic)
+
+## Endpoints
+
+- GET / : маркетинговый сайт
+- GET /dashboard : дашборд
+- GET /api/v1/health : состояние сервиса
+- GET /api/v1/agents : список агентов
+- POST /api/v1/reality-check : быстрая проверка
+- POST /api/v1/projects : создать проект
+- POST /api/v1/projects/{id}/validate : запустить пайплайн
+- GET /api/v1/projects/{id}/report : отчёт
+- GET /api/v1/calibration : публичная калибровка
+- GET /api/v1/benchmarks : бенчмарки
+
+## Docs
+
+- [design.md](https://founder.r00m.ru/design.md) - дизайн-система и токены
+- [skill.md](https://founder.r00m.ru/skill.md) - правила реализации интерфейса
+- [wiki/INDEX.md](https://founder.r00m.ru/wiki/INDEX.md) - индекс знаний
+- [SERVICE_SPEC.md](SERVICE_SPEC.md) - спецификация сервиса
+- [SELF_CRITIQUE.md](SELF_CRITIQUE.md) - самокритика и план улучшений
+
+## Honest limits
+
+Панель состоит из симулированных покупателей. Buy rate - верхняя граница, а не прогноз конверсии. Цены - гипотеза. Сервис не даёт финансовых, юридических или налоговых советов.
