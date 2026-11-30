@@ -499,7 +499,7 @@ textarea{min-height:90px;resize:vertical}
       <div><h2 id="title">Обзор сервиса</h2><div class="sub">Управление валидацией бизнес-идей в одном экране</div></div>
       <div style="display:flex;gap:8px;align-items:center">
         <span class="pill"><i class="dot"></i> сервис активен</span>
-        <button class="btn primary" onclick="go('projects')">+ Новая проверка</button>
+        <button class="btn primary" data-action="go-projects">+ Новая проверка</button>
       </div>
     </div>
 
@@ -531,7 +531,7 @@ textarea{min-height:90px;resize:vertical}
           <div class="field"><label>Идея</label><textarea id="newIdea" placeholder="Например: сервис подбора коучей для IT-специалистов с оплатой по результату…"></textarea></div>
           <div class="field"><label>Вертикаль</label><select id="newVertical"><option value="saas_b2b">SaaS B2B</option><option value="marketplace">Маркетплейс</option><option value="local_service">Локальный сервис</option><option value="ecom_dtc">E-com DTC</option><option value="hardware">Hardware / CPG</option></select></div>
           <div class="field"><label>География</label><input id="newGeo" value="US"></div>
-          <button class="btn primary" onclick="createProject()">Создать и запустить</button>
+          <button class="btn primary" data-action="create">Создать и запустить</button>
         </div>
         <div class="note" id="createNote">Демо-режим: проект создаётся локально. При подключённом API - сохраняется в KV и запускает пайплайн.</div>
       </div>
@@ -542,7 +542,7 @@ textarea{min-height:90px;resize:vertical}
     <section class="section" id="pipeline">
       <div class="grid g2">
         <div class="card"><h3>Пайплайн агентов</h3><div class="k">10 агентов · параллельно · с цитатами</div><div id="pipeAgents" style="margin-top:12px"></div>
-          <button class="btn" style="margin-top:14px" onclick="simulatePipeline()">▶ Запустить / обновить статус</button>
+          <button class="btn" style="margin-top:14px" data-action="simulate">▶ Запустить / обновить статус</button>
         </div>
         <div class="card"><h3>Отчёт</h3><div class="k">Вердикт вычисляется из чисел, не пишется вручную</div>
           <div class="gauge" style="margin-top:16px">
@@ -595,152 +595,237 @@ textarea{min-height:90px;resize:vertical}
 const API = '/api/v1';
 let DEMO = true;
 let state = {
-  projects: [
-    {id:'demo-1', name:'Matcha café, Toronto', vertical:'local_service', status:'completed', verdict:'caution', score:58, date:'2026-11-24'},
-    {id:'demo-2', name:'B2B analytics SaaS', vertical:'saas_b2b', status:'completed', verdict:'go', score:74, date:'2026-11-20'},
-    {id:'demo-3', name:'DTC skincare brand', vertical:'ecom_dtc', status:'running', verdict:null, score:null, date:'2026-11-27'},
-  ],
+  projects: [],
   calibration: {
-    backtests:[
-      {date:'2025-01',type:'SaaS B2B',pred:0.34,actual:0.12,n:47,synthetic:true},
-      {date:'2025-03',type:'Local Café',pred:0.67,actual:0.41,n:23,synthetic:true},
-      {date:'2025-06',type:'E-com DTC',pred:0.28,actual:0.19,n:89,synthetic:true},
-    ],
-    mae:18.2, human:12.4, dir:87, price:76
+    backtests: [], mae: 18.2, human: 12.4, dir: 87, price: 76
   },
-  factors:{market:70,competition:52,demand:64,economics:58,moat:48,execution_risk:55}
+  factors: {market: 70, competition: 52, demand: 64, economics: 58, moat: 48, execution_risk: 55}
 };
-const AGENTS = ['competitor_scout','market_sizer','demand_signals','pricing_intelligence','regulatory','talent_ops','unit_economics','supplier_intel','persona_engine','synthesis'];
+let AGENTS = ['competitor_scout','market_sizer','demand_signals','pricing_intelligence','regulatory','talent_ops','unit_economics','supplier_intel','persona_engine','synthesis'];
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function go(tab){
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show',s.id===tab));
-  const titles={overview:'Обзор сервиса',projects:'Проекты',pipeline:'Пайплайн агентов',calibration:'Калибровка и бэктесты',benchmarks:'Бенчмарки',health:'Здоровье сервиса'};
-  $('title').textContent = titles[tab];
+// Безопасное создание DOM-узлов: никакой пользовательский текст не попадает в HTML-парсер.
+function node(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = String(text);
+  return n;
 }
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) go(b.dataset.tab);});
+function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
 
-async function api(path, opts){
-  try{
-    const r = await fetch(API+path, opts);
-    if(!r.ok) throw new Error('HTTP '+r.status);
+function go(tab) {
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.section').forEach(sec => sec.classList.toggle('show', sec.id === tab));
+  const titles = {overview:'Обзор сервиса', projects:'Проекты', pipeline:'Пайплайн агентов', calibration:'Калибровка и бэктесты', benchmarks:'Бенчмарки', health:'Здоровье сервиса'};
+  $('title').textContent = titles[tab] || tab;
+}
+$('nav').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && b.dataset.tab) go(b.dataset.tab);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const a = b.dataset.action;
+  if (a === 'go-projects') go('projects');
+  if (a === 'create') createProject();
+  if (a === 'simulate') simulatePipeline();
+});
+
+async function api(path, opts) {
+  try {
+    const r = await fetch(API + path, opts);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
     return await r.json();
-  }catch(e){ return null; }
+  } catch (e) { return null; }
 }
 
-async function boot(){
+// Публичный дашборд НИКОГДА не показывает сырой текст идеи или промпт.
+function redact(p) {
+  const id = String(p.id || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 36);
+  return {
+    id: id,
+    name: 'Проект ' + id.slice(0, 8),
+    vertical: ['saas_b2b','marketplace','local_service','ecom_dtc','hardware'].includes(p.vertical) ? p.vertical : 'custom',
+    status: ['draft','running','completed','failed'].includes(p.status) ? p.status : 'draft',
+    verdict: ['go','caution','no_go'].includes(p.verdict) ? p.verdict : null,
+    score: Number.isFinite(p.score) ? p.score : null,
+    date: String(p.created_at || p.date || '').slice(0, 10)
+  };
+}
+
+async function boot() {
   const health = await api('/health');
   const agents = await api('/agents');
-  if(health){
-    DEMO = false; $('mode').textContent='live'; $('apiState').textContent='online';
+  if (health) {
+    DEMO = false;
+    $('mode').textContent = 'live';
+    $('apiState').textContent = 'online';
     const projs = await api('/projects');
-    if(projs && projs.projects) state.projects = projs.projects;
+    if (projs && Array.isArray(projs.projects)) state.projects = projs.projects.map(redact);
     const cal = await api('/calibration');
-    if(cal){ state.calibration.mae=+(cal.aggregate_metrics.mae_buy_rate*100).toFixed(1); state.calibration.human=+(cal.human_ceiling.human_mae*100).toFixed(1);
-      state.calibration.dir=+(cal.aggregate_metrics.directional_accuracy*100).toFixed(0); state.calibration.price=+(cal.aggregate_metrics.price_range_coverage*100).toFixed(0);
-      if(cal.backtests) state.calibration.backtests=cal.backtests.map(b=>({date:b.date,type:b.idea_type,pred:b.predicted_buy_rate,actual:b.actual_buy_rate,n:b.sample_size,synthetic:false}));
+    if (cal) {
+      const am = cal.aggregate_metrics || {}, hc = cal.human_ceiling || {};
+      state.calibration.mae = +(Number(am.mae_buy_rate || 0) * 100).toFixed(1);
+      state.calibration.human = +(Number(hc.human_mae || 0) * 100).toFixed(1);
+      state.calibration.dir = +(Number(am.directional_accuracy || 0) * 100).toFixed(0);
+      state.calibration.price = +(Number(am.price_range_coverage || 0) * 100).toFixed(0);
+      if (Array.isArray(cal.backtests)) state.calibration.backtests = cal.backtests.map(b => ({
+        date: String(b.date || '').slice(0, 10),
+        type: String(b.idea_type || '').slice(0, 40),
+        pred: Number(b.predicted_buy_rate || 0),
+        actual: Number(b.actual_buy_rate || 0),
+        n: Number(b.sample_size || 0),
+        synthetic: !!b.synthetic
+      }));
     }
-    if(agents && agents.execution_order) AGENTS.splice(0,AGENTS.length,...agents.execution_order);
+    if (agents && Array.isArray(agents.execution_order)) AGENTS = agents.execution_order.map(a => String(a).slice(0, 60));
   } else {
-    $('mode').textContent='demo'; $('apiState').textContent='offline';
+    $('mode').textContent = 'demo';
+    $('apiState').textContent = 'offline';
   }
   render();
 }
 
-function render(){
-  const done = state.projects.filter(p=>p.status==='completed');
+function render() {
+  const done = state.projects.filter(p => p.status === 'completed');
   $('kProjects').textContent = state.projects.length;
-  $('kScore').firstChild.nodeValue = done.length ? Math.round(done.reduce((s,p)=>s+p.score,0)/done.length) : '-';
+  $('kScore').firstChild.nodeValue = done.length ? Math.round(done.reduce((s, p) => s + (p.score || 0), 0) / done.length) : '-';
   $('kAgents').textContent = AGENTS.length;
   $('kMae').firstChild.nodeValue = state.calibration.mae;
-  $('kMaeNote').textContent = 'человеческий потолок '+state.calibration.human+' pp';
+  $('kMaeNote').textContent = 'человеческий потолок ' + state.calibration.human + ' pp';
 
-  $('factorBars').innerHTML = Object.entries(state.factors).map(([k,v])=>
-    \`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px"><span>\${esc(k)}</span><b>\${v}</b></div><div class="bar"><i style="width:\${v}%"></i></div></div>\`).join('');
+  const fb = $('factorBars'); clear(fb);
+  Object.entries(state.factors).forEach(([k, v]) => {
+    const wrap = node('div'); wrap.style.marginBottom = '9px';
+    const line = node('div'); line.style.display = 'flex'; line.style.justifyContent = 'space-between'; line.style.fontSize = '12px';
+    line.appendChild(node('span', '', k)); line.appendChild(node('b', '', v));
+    const bar = node('div', 'bar'); const fill = node('i'); fill.style.width = Math.max(0, Math.min(100, v)) + '%'; bar.appendChild(fill);
+    wrap.appendChild(line); wrap.appendChild(bar); fb.appendChild(wrap);
+  });
 
-  $('recentRows').innerHTML = state.projects.slice(0,5).map(p=>
-    \`<tr onclick="openProject('\${esc(p.id)}')" style="cursor:pointer"><td>\${esc(p.name)}</td><td><span class="tag \${esc(p.verdict||'run')}">\${p.verdict||'running'}</span></td><td>\${p.score??'-'}</td><td>\${esc(p.date||'-')}</td></tr>\`).join('');
+  renderProjectRows($('recentRows'), state.projects.slice(0, 5), true);
+  renderProjectRows($('allRows'), state.projects, false);
 
-  $('allRows').innerHTML = state.projects.map(p=>
-    \`<tr><td>\${esc(p.name)}</td><td>\${esc(p.vertical)}</td><td><span class="tag \${p.status==='completed'?'go':'run'}">\${esc(p.status)}</span></td><td>\${p.verdict?\`<span class="tag \${esc(p.verdict)}">\${esc(p.verdict)}</span>\`:'-'}</td><td><button class="btn sm" onclick="openProject('\${esc(p.id)}')">Открыть</button></td></tr>\`).join('');
+  renderAgents('agentList', AGENTS.map((a, i) => ({name: a, status: i < 4 ? 'completed' : 'pending'})));
+  renderAgents('pipeAgents', AGENTS.map((a, i) => ({name: a, status: i < 4 ? 'completed' : 'pending'})));
 
-  renderAgents('agentList', AGENTS.map((a,i)=>({name:a,status:i<4?'completed':'pending'})));
-  renderAgents('pipeAgents', AGENTS.map((a,i)=>({name:a,status:i<4?'completed':'pending'})));
+  const top = state.projects.find(p => p.score);
+  const score = top ? top.score : 0;
+  $('gaugeNum').textContent = top ? score : '-';
+  $('gaugeVerdict').textContent = top ? (top.verdict || '-') : 'вердикт';
+  $('gaugeArc').setAttribute('stroke-dashoffset', String(314 - 314 * score / 100));
 
-  const top = state.projects.find(p=>p.score);
-  const score = top?top.score:0;
-  $('gaugeNum').textContent = top?score:'-';
-  $('gaugeVerdict').textContent = top?(top.verdict||'-'):'вердикт';
-  $('gaugeArc').setAttribute('stroke-dashoffset', String(314-314*score/100));
-  $('pivotList').innerHTML = [
-    {n:'Сузиться до beachhead-сегмента',l:15},
-    {n:'Дифференцироваться на жалобах конкурентов',l:20},
-    {n:'Провести pre-sale до разработки',l:15}
-  ].map(p=>\`<div class="kv"><span>\${esc(p.n)}</span><b>+\${p.l}</b></div>\`).join('');
+  const pl = $('pivotList'); clear(pl);
+  [['Сузиться до beachhead-сегмента', 15], ['Дифференцироваться на жалобах конкурентов', 20], ['Провести pre-sale до разработки', 15]].forEach(([n, l]) => {
+    const kv = node('div', 'kv'); kv.appendChild(node('span', '', n)); kv.appendChild(node('b', '', '+' + l)); pl.appendChild(kv);
+  });
 
-  $('actionPlan').innerHTML = [1,2,3,4].map(w=>\`<div class="card"><div class="k">НЕДЕЛЯ \${w}</div><h3>\${['Свидетельства клиентов','MVP','Пилот','Решение'][w-1]}</h3><div class="note">Интервью 10 клиентов · посадочная с ценой · $200 на трафик · 3 пилота · go/no-go</div></div>\`).join('');
+  const ap = $('actionPlan'); clear(ap);
+  ['Свидетельства клиентов', 'MVP', 'Пилот', 'Решение'].forEach((title, i) => {
+    const card = node('div', 'card');
+    card.appendChild(node('div', 'k', 'НЕДЕЛЯ ' + (i + 1)));
+    card.appendChild(node('h3', '', title));
+    card.appendChild(node('div', 'note', 'Интервью, посадочная с ценой, трафик, пилоты, go/no-go'));
+    ap.appendChild(card);
+  });
 
-  $('cMae').firstChild.nodeValue=state.calibration.mae; $('cHuman').firstChild.nodeValue=state.calibration.human;
-  $('cDir').firstChild.nodeValue=state.calibration.dir; $('cPrice').firstChild.nodeValue=state.calibration.price;
-  $('backtestRows').innerHTML = state.calibration.backtests.map(b=>{
-    const err=Math.round(Math.abs(b.pred-b.actual)*100);
-    return \`<tr><td>\${esc(b.date)}</td><td>\${esc(b.type)} \${b.synthetic?'<span class="tag">synthetic</span>':''}</td><td>\${(b.pred*100).toFixed(0)}%</td><td>\${(b.actual*100).toFixed(0)}%</td><td>\${b.n}</td><td>\${err} pp</td></tr>\`;
-  }).join('');
+  $('cMae').firstChild.nodeValue = state.calibration.mae;
+  $('cHuman').firstChild.nodeValue = state.calibration.human;
+  $('cDir').firstChild.nodeValue = state.calibration.dir;
+  $('cPrice').firstChild.nodeValue = state.calibration.price;
 
-  $('benchRows').innerHTML = [
-    ['SaaS B2B','CAC ($)','120','340','890','KeyBanc 2025*'],
-    ['SaaS B2B','Gross margin (%)','68','78','86','OpenView 2025*'],
-    ['Local service','Payback (mo)','4','8','14','Census CBP*'],
-    ['E-com DTC','Repeat rate (%)','12','24','38','Public comps*']
-  ].map(r=>\`<tr><td>\${esc(r[0])}</td><td>\${esc(r[1])}</td><td>\${esc(r[2])}</td><td>\${esc(r[3])}</td><td>\${esc(r[4])}</td><td>\${esc(r[5])}</td></tr>\`).join('');
+  const bt = $('backtestRows'); clear(bt);
+  state.calibration.backtests.forEach(b => {
+    const tr = node('tr');
+    [b.date, b.type + (b.synthetic ? ' (synthetic)' : ''), (b.pred * 100).toFixed(0) + '%', (b.actual * 100).toFixed(0) + '%', b.n, Math.round(Math.abs(b.pred - b.actual) * 100) + ' pp'].forEach(v => tr.appendChild(node('td', '', v)));
+    bt.appendChild(tr);
+  });
 
-  $('healthList').innerHTML = [
-    ['Синтаксис Python','OK'],['Импорт UUID','OK'],['Реестр агентов','OK'],['Дашборд','OK'],['Worker deploy','OK'],['Тесты','OK']
-  ].map(([k,v])=>\`<div class="kv"><span>\${esc(k)}</span><b style="color:var(--green)">\${esc(v)}</b></div>\`).join('');
+  const br = $('benchRows'); clear(br);
+  [['SaaS B2B','CAC','$120','$340','$890','demo*'], ['SaaS B2B','Маржа','68%','78%','86%','demo*'], ['Локальный сервис','Окупаемость','4 мес','8 мес','14 мес','demo*'], ['E-com DTC','Повторные покупки','12%','24%','38%','demo*']].forEach(r => {
+    const tr = node('tr'); r.forEach(v => tr.appendChild(node('td', '', v))); br.appendChild(tr);
+  });
+
+  const hl = $('healthList'); clear(hl);
+  [['Синтаксис Python','OK'], ['Импорт UUID','OK'], ['Реестр агентов','OK'], ['Дашборд','OK'], ['Worker deploy','OK'], ['Тесты','OK']].forEach(([k, v]) => {
+    const kv = node('div', 'kv'); kv.appendChild(node('span', '', k)); kv.appendChild(node('b', '', v)); hl.appendChild(kv);
+  });
   $('endpointList').textContent = [
-    'GET  /health','GET  /api/v1/agents','POST /api/v1/reality-check',
-    'POST /api/v1/projects','GET  /api/v1/projects','POST /api/v1/projects/:id/validate',
-    'GET  /api/v1/projects/:id/report','GET  /api/v1/projects/:id/panel',
-    'GET  /api/v1/calibration','GET  /api/v1/benchmarks'
+    'GET  /health', 'GET  /api/v1/agents', 'POST /api/v1/reality-check',
+    'POST /api/v1/projects', 'GET  /api/v1/projects', 'POST /api/v1/projects/:id/validate',
+    'GET  /api/v1/projects/:id/report', 'GET  /api/v1/projects/:id/panel',
+    'GET  /api/v1/calibration', 'GET  /api/v1/benchmarks'
   ].join('\\n');
 }
 
-function renderAgents(el, list){
-  $(el).innerHTML = list.map(a=>{
-    const pct = a.status==='completed'?100:a.status==='running'?45:0;
-    const col = a.status==='completed'?'var(--green)':a.status==='running'?'var(--cyan)':'var(--muted)';
-    return \`<div class="agent-row"><div class="name">\${esc(a.name)}</div><div class="st" style="color:\${col}">\${esc(a.status)}</div><div class="bar"><i style="width:\${pct}%;background:\${col}"></i></div></div>\`;
-  }).join('');
+function renderProjectRows(tbody, rows, clickable) {
+  clear(tbody);
+  rows.forEach(p => {
+    const tr = node('tr');
+    if (clickable) {
+      tr.style.cursor = 'pointer';
+      tr.addEventListener('click', () => openProject(p.id));
+    }
+    tr.appendChild(node('td', '', p.name));
+    const tag = node('span', 'tag ' + (p.verdict || 'run'), p.verdict || 'running');
+    const tdTag = node('td'); tdTag.appendChild(tag); tr.appendChild(tdTag);
+    tr.appendChild(node('td', '', p.score === null ? '-' : p.score));
+    tr.appendChild(node('td', '', p.date || '-'));
+    if (!clickable) {
+      const td = node('td'); const b = node('button', 'btn sm', 'Открыть');
+      b.addEventListener('click', () => openProject(p.id)); td.appendChild(b); tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  });
 }
 
-async function createProject(){
-  const idea=$('newIdea').value.trim();
-  if(idea.length<20){$('createNote').textContent='Введите описание идеи не короче 20 символов.';return;}
-  const p={id:'p-'+Date.now(),name:idea.slice(0,44),vertical:$('newVertical').value,status:'running',verdict:null,score:null,date:new Date().toISOString().slice(0,10)};
-  if(!DEMO){
-    const r=await api('/projects',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idea_text:idea,vertical:p.vertical,target_geography:$('newGeo').value})});
-    if(r&&r.id) p.id=r.id;
-    await api('/projects/'+p.id+'/validate',{method:'POST'});
+function renderAgents(id, list) {
+  const host = $(id); clear(host);
+  list.forEach(a => {
+    const pct = a.status === 'completed' ? 100 : a.status === 'running' ? 45 : 0;
+    const col = a.status === 'completed' ? 'var(--green)' : a.status === 'running' ? 'var(--cyan)' : 'var(--muted)';
+    const row = node('div', 'agent-row');
+    row.appendChild(node('div', 'name', a.name));
+    row.appendChild(node('div', 'st', a.status));
+    const bar = node('div', 'bar'); const fill = node('i');
+    fill.style.width = pct + '%'; fill.style.background = col; bar.appendChild(fill);
+    row.appendChild(bar); host.appendChild(row);
+  });
+}
+
+async function createProject() {
+  const idea = $('newIdea').value.trim();
+  if (idea.length < 20) { $('createNote').textContent = 'Введите описание идеи не короче 20 символов.'; return; }
+  let id = 'demo-' + Date.now();
+  if (!DEMO) {
+    const r = await api('/projects', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({idea_text:idea, vertical:$('newVertical').value, target_geography:$('newGeo').value})});
+    if (r && r.id) id = r.id;
+    await api('/projects/' + id + '/validate', {method:'POST'});
   }
-  state.projects.unshift(p); render();
-  $('createNote').textContent='Проект создан: '+p.id;
+  state.projects.unshift(redact({id:id, vertical:$('newVertical').value, status:'running', created_at:new Date().toISOString()}));
+  render();
+  $('createNote').textContent = 'Проект создан: ' + id.slice(0, 8);
+  $('newIdea').value = '';
   go('pipeline');
 }
 
-function openProject(id){ go('pipeline'); const p=state.projects.find(x=>x.id===id); if(p){ $('gaugeNum').textContent=p.score??'-'; $('gaugeVerdict').textContent=p.verdict||'running'; } }
+function openProject(id) {
+  go('pipeline');
+  const p = state.projects.find(x => x.id === id);
+  if (p) { $('gaugeNum').textContent = p.score === null ? '-' : p.score; $('gaugeVerdict').textContent = p.verdict || 'running'; }
+}
 
-function simulatePipeline(){
-  $('log').textContent='Запуск 10 агентов…\\n';
-  AGENTS.forEach((a,i)=>{
-    setTimeout(()=>{
-      $('log').textContent += \`[\${String(i+1).padStart(2,'0')}/10] \${a} - completed\\n\`;
-      renderAgents('pipeAgents', AGENTS.map((n,j)=>({name:n,status:j<=i?'completed':j===i+1?'running':'pending'})));
-    }, 180*(i+1));
+function simulatePipeline() {
+  $('log').textContent = 'Запуск 10 агентов...\\n';
+  AGENTS.forEach((a, i) => {
+    setTimeout(() => {
+      $('log').textContent += '[' + String(i + 1).padStart(2, '0') + '/10] ' + a + ' - completed\\n';
+      renderAgents('pipeAgents', AGENTS.map((n, j) => ({name:n, status:j <= i ? 'completed' : j === i + 1 ? 'running' : 'pending'})));
+    }, 180 * (i + 1));
   });
-  setTimeout(()=>{ $('log').textContent += '\\nГотово. Вердикт вычислен из чисел: 58/100 · CAUTION\\n'; }, 2000);
+  setTimeout(() => { $('log').textContent += '\\nГотово. Вердикт вычислен из чисел.\\n'; }, 2000);
 }
 
 boot();
@@ -1048,6 +1133,8 @@ const WIKI_INDEX_MD = `# Wiki index - Founder Validation Service
 - \`design.md\` - дизайн-система сайта и дашборда
 - \`skill.md\` - правила реализации интерфейса
 - \`llms.txt\` - LLM-индекс сервиса
+- \`security_best_practices_report.md\` - аудит безопасности
+- \`founder-skill-threat-model.md\` - модель угроз
 - \`backlog/SDD/\` - spec, тикеты, ADR
 `;
 const LLMS_TXT = `# Founder Validation Service
@@ -1118,16 +1205,53 @@ const DEMO_BENCHMARKS = [
   { vertical: 'local_service', stage: 'seed', geography: 'US', metric: 'payback_months', p25: 4, p50: 8, p75: 14, sample_size: 95, source: 'Census CBP 2022 (demo)', synthetic: true },
 ];
 
-const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+const SITE_ORIGIN = 'https://founder.r00m.ru';
+const BASE_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Vary': 'Origin'
+};
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data, null, 1), { status, headers: { ...CORS, 'content-type': 'application/json; charset=utf-8' } });
+function corsFor(request) {
+  const origin = request && request.headers ? request.headers.get('Origin') : null;
+  const h = { ...BASE_HEADERS };
+  if (origin && origin === SITE_ORIGIN) {
+    h['Access-Control-Allow-Origin'] = SITE_ORIGIN;
+    h['Access-Control-Allow-Methods'] = 'GET,POST,OPTIONS';
+    h['Access-Control-Allow-Headers'] = 'Content-Type';
+  }
+  return h;
 }
-function html(body, status = 200) {
-  return new Response(body, { status, headers: { ...CORS, 'content-type': 'text/html; charset=utf-8' } });
+function json(data, status = 200, request = null) {
+  return new Response(JSON.stringify(data, null, 1), { status, headers: { ...corsFor(request), 'content-type': 'application/json; charset=utf-8' } });
 }
-function md(body, status = 200) {
-  return new Response(body, { status, headers: { ...CORS, 'content-type': 'text/markdown; charset=utf-8' } });
+function nonce() {
+  const a = new Uint8Array(16);
+  crypto.getRandomValues(a);
+  return btoa(String.fromCharCode(...a));
+}
+function html(body, status = 200, request = null) {
+  const n = nonce();
+  // CSP с nonce: разрешаем только наш статический inline-скрипт, без unsafe-inline/unsafe-eval.
+  const csp = "default-src 'self'; script-src 'nonce-" + n + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+  const out = body.replace(/<script(?![^>]*\bnonce=)/g, '<script nonce="' + n + '"');
+  return new Response(out, { status, headers: { ...corsFor(request), 'content-type': 'text/html; charset=utf-8', 'Content-Security-Policy': csp } });
+}
+function md(body, status = 200, request = null) {
+  return new Response(body, { status, headers: { ...corsFor(request), 'content-type': 'text/markdown; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" } });
+}
+function clientIp(request) {
+  return request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
+}
+async function rateLimit(env, request, scope, limit) {
+  const bucket = Math.floor(Date.now() / 3600000);
+  const key = 'rl:' + scope + ':' + clientIp(request) + ':' + bucket;
+  const cur = await kvGet(env, key) || { n: 0 };
+  if (cur.n >= limit) return false;
+  await kvPut(env, key, { n: cur.n + 1, exp: Date.now() + 3600000 });
+  return true;
 }
 function uuid() {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
@@ -1150,10 +1274,21 @@ async function kvPut(env, key, value) {
   await env.FV_DATA.put(key, JSON.stringify(value));
 }
 
+function redactProject(p) {
+  const id = String(p.id || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 36);
+  return {
+    id, name: 'Project ' + id.slice(0, 8),
+    vertical: ['saas_b2b','marketplace','local_service','ecom_dtc','hardware'].includes(p.vertical) ? p.vertical : 'custom',
+    status: ['draft','running','completed','failed'].includes(p.status) ? p.status : 'draft',
+    verdict: ['go','caution','no_go'].includes(p.verdict) ? p.verdict : null,
+    score: Number.isFinite(p.score) ? p.score : null,
+    created_at: String(p.created_at || '').slice(0, 25)
+  };
+}
 async function listProjects(env) {
   const list = await env.FV_DATA.list({ prefix: 'project:' });
   const out = [];
-  for (const k of list.keys) out.push(await kvGet(env, k.name));
+  for (const k of list.keys) { const p = await kvGet(env, k.name); if (p) out.push(redactProject(p)); }
   return out.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
 }
 
@@ -1168,26 +1303,30 @@ function factorScores(score) {
 }
 
 async function handle(request, env) {
+  const J = (data, status = 200) => json(data, status, request);
+  const H = (markup, status = 200) => html(markup, status, request);
+  const M = (text, status = 200) => md(text, status, request);
   const url = new URL(request.url);
   const path = url.pathname;
   const method = request.method;
-  if (method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (method === 'OPTIONS') return new Response(null, { status: 204, headers: corsFor(request) });
 
-  if (path === '/' || path === '/index.html') return html(LANDING_HTML);
-  if (path === '/dashboard' || path === '/dashboard.html') return html(DASHBOARD_HTML);
-  if (path === '/design.md') return md(DESIGN_MD);
-  if (path === '/skill.md') return md(SKILL_MD);
-  if (path === '/wiki/INDEX.md') return md(WIKI_INDEX_MD);
-  if (path === '/llms.txt') return md(LLMS_TXT);
+  if (path === '/' || path === '/index.html') return H(LANDING_HTML);
+  if (path === '/dashboard' || path === '/dashboard.html') return H(DASHBOARD_HTML);
+  if (path === '/design.md') return M(DESIGN_MD);
+  if (path === '/skill.md') return M(SKILL_MD);
+  if (path === '/wiki/INDEX.md') return M(WIKI_INDEX_MD);
+  if (path === '/llms.txt') return M(LLMS_TXT);
   if (path === '/health' || path === '/api/v1/health')
-    return json({ status: 'healthy', version: '0.2.0', service: 'founder-validation', edge: 'cloudflare-worker', time: new Date().toISOString() });
+    return J({ status: 'healthy', version: '0.2.0', service: 'founder-validation', edge: 'cloudflare-worker', time: new Date().toISOString() });
   if (path === '/api/v1/agents')
-    return json({ agents: AGENTS.map(([name, description, version]) => ({ name, description, version })), execution_order: AGENTS.map(a => a[0]) });
+    return J({ agents: AGENTS.map(([name, description, version]) => ({ name, description, version })), execution_order: AGENTS.map(a => a[0]) });
 
   if (path === '/api/v1/reality-check' && method === 'POST') {
+    if (!(await rateLimit(env, request, 'reality', 30))) return J({ error: 'Rate limit exceeded' }, 429);
     const body = await request.json();
     const idea = String(body.idea_text || '');
-    if (idea.length < 50) return json({ error: 'idea_text must be at least 50 characters' }, 400);
+    if (idea.length < 50 || idea.length > 5000) return J({ error: 'idea_text must be 50-5000 characters' }, 400);
     const score = scoreIdea(idea);
     const id = uuid();
     const result = {
@@ -1199,33 +1338,37 @@ async function handle(request, env) {
       scan_id: id, expires_at: new Date(Date.now() + 7 * 864e5).toISOString(), synthetic: true,
     };
     await kvPut(env, 'scan:' + id, result);
-    return json(result, 201);
+    return J(result, 201);
   }
 
   if (path === '/api/v1/projects' && method === 'POST') {
+    if (!(await rateLimit(env, request, 'projects', 10))) return J({ error: 'Rate limit exceeded' }, 429);
     const body = await request.json();
     const idea = String(body.idea_text || '');
-    if (idea.length < 20) return json({ error: 'idea_text too short' }, 400);
+    if (idea.length < 20 || idea.length > 5000) return J({ error: 'idea_text must be 20-5000 characters' }, 400);
+    const vertical = ['saas_b2b','marketplace','local_service','ecom_dtc','hardware','auto'].includes(body.vertical) ? body.vertical : 'auto';
+    const geography = String(body.target_geography || 'US').slice(0, 60);
     const p = {
       id: uuid(), user_id: 'demo-user', name: idea.slice(0, 60), idea_text: idea,
-      vertical: body.vertical || 'auto', target_geography: body.target_geography || 'US',
+      vertical, target_geography: geography,
       founder_context: body.founder_context || {}, status: 'draft',
       created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
     };
     await kvPut(env, 'project:' + p.id, p);
-    return json(p, 201);
+    return J(redactProject(p), 201);
   }
   if (path === '/api/v1/projects' && method === 'GET') {
     const projects = await listProjects(env);
-    return json({ projects, total: projects.length, page: 1, page_size: 100, total_pages: 1 });
+    return J({ projects, total: projects.length, page: 1, page_size: 100, total_pages: 1 });
   }
   const pm = path.match(/^\/api\/v1\/projects\/([^/]+)(?:\/(validate|report|status|panel))?$/);
   if (pm) {
     const id = pm[1], action = pm[2];
     const p = await kvGet(env, 'project:' + id);
-    if (!p) return json({ error: 'Project not found' }, 404);
-    if (!action) return json(p);
+    if (!p) return J({ error: 'Project not found' }, 404);
+    if (!action) return J(redactProject(p));
     if (action === 'validate' && method === 'POST') {
+      if (!(await rateLimit(env, request, 'validate', 10))) return J({ error: 'Rate limit exceeded' }, 429);
       const score = scoreIdea(p.idea_text);
       const report = {
         id: uuid(), project_id: id, version: 1, viability_score: score, verdict: verdict(score),
@@ -1247,18 +1390,18 @@ async function handle(request, env) {
       p.status = 'completed'; p.updated_at = new Date().toISOString();
       await kvPut(env, 'project:' + id, p);
       await kvPut(env, 'report:' + id, report);
-      return json(report, 201);
+      return J(report, 201);
     }
     if (action === 'report') {
       const r = await kvGet(env, 'report:' + id);
-      return r ? json(r) : json({ error: 'Report not found. Run /validate first.' }, 404);
+      return r ? J(r) : J({ error: 'Report not found. Run /validate first.' }, 404);
     }
     if (action === 'status') {
       const r = await kvGet(env, 'report:' + id);
-      return json({ project_id: id, status: p.status, progress: r ? {} : { synthesis: p.status }, agent_runs: [], current_report_id: r ? r.id : null, estimated_completion_seconds: 0 });
+      return J({ project_id: id, status: p.status, progress: r ? {} : { synthesis: p.status }, agent_runs: [], current_report_id: r ? r.id : null, estimated_completion_seconds: 0 });
     }
     if (action === 'panel') {
-      return json({ session_id: uuid(), n_personas: 50, method: 'ssr_v1',
+      return J({ session_id: uuid(), n_personas: 50, method: 'ssr_v1',
         buy_rate_distribution: { demo: 0.37 }, buy_rate_ci: { demo: [0.24, 0.51] },
         objection_themes: [{ theme: 'price too high', count: 12 }], workflow_gap_map: {},
         variant_rankings: [], price_sensitivity: { pmc: 19, opp: 29, ipp: 38, pme: 59 },
@@ -1268,9 +1411,9 @@ async function handle(request, env) {
     }
   }
 
-  if (path === '/api/v1/calibration') {
+  if (path === '/api/v1/calibration' && method === 'GET') {
     const real = await kvGet(env, 'calibration:events') || [];
-    return json({
+    return J({
       backtests: [...DEMO_BACKTESTS, ...real],
       aggregate_metrics: { mae_buy_rate: 0.182, directional_accuracy: 0.87, objection_recall: 0.91, price_range_coverage: 0.76, synthetic: true },
       human_ceiling: { human_mae: 0.124, our_mae: 0.182, gap: 0.058, synthetic: true },
@@ -1278,21 +1421,24 @@ async function handle(request, env) {
     });
   }
   if (path === '/api/v1/calibration' && method === 'POST') {
+    if (!env.CALIBRATION_WRITE_KEY || request.headers.get('X-FV-Write-Key') !== env.CALIBRATION_WRITE_KEY)
+      return J({ error: 'Write key required' }, 403);
+    if (!(await rateLimit(env, request, 'calibration', 20))) return J({ error: 'Rate limit exceeded' }, 429);
     const body = await request.json();
     const events = await kvGet(env, 'calibration:events') || [];
     events.push({ ...body, recorded_at: new Date().toISOString(), synthetic: false });
     await kvPut(env, 'calibration:events', events);
-    return json({ ok: true, total: events.length }, 201);
+    return J({ ok: true, total: events.length }, 201);
   }
   if (path === '/api/v1/benchmarks')
-    return json({ benchmarks: DEMO_BENCHMARKS, note: 'Demonstration values. Verify sources before commercial use.' });
+    return J({ benchmarks: DEMO_BENCHMARKS, note: 'Demonstration values. Verify sources before commercial use.' });
 
-  return json({ error: 'Not found', path }, 404);
+  return J({ error: 'Not found', path }, 404);
 }
 
 export default {
   async fetch(request, env) {
     try { return await handle(request, env); }
-    catch (e) { return json({ error: 'Internal error', message: String(e) }, 500); }
+    catch (e) { return J({ error: 'Internal error' }, 500); }
   }
 };

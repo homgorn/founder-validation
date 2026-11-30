@@ -64,4 +64,6 @@
 - `design.md` - дизайн-система сайта и дашборда
 - `skill.md` - правила реализации интерфейса
 - `llms.txt` - LLM-индекс сервиса
+- `security_best_practices_report.md` - аудит безопасности
+- `founder-skill-threat-model.md` - модель угроз
 - `backlog/SDD/` - spec, тикеты, ADR

@@ -35,16 +35,53 @@ const DEMO_BENCHMARKS = [
   { vertical: 'local_service', stage: 'seed', geography: 'US', metric: 'payback_months', p25: 4, p50: 8, p75: 14, sample_size: 95, source: 'Census CBP 2022 (demo)', synthetic: true },
 ];
 
-const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+const SITE_ORIGIN = 'https://founder.r00m.ru';
+const BASE_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Vary': 'Origin'
+};
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data, null, 1), { status, headers: { ...CORS, 'content-type': 'application/json; charset=utf-8' } });
+function corsFor(request) {
+  const origin = request && request.headers ? request.headers.get('Origin') : null;
+  const h = { ...BASE_HEADERS };
+  if (origin && origin === SITE_ORIGIN) {
+    h['Access-Control-Allow-Origin'] = SITE_ORIGIN;
+    h['Access-Control-Allow-Methods'] = 'GET,POST,OPTIONS';
+    h['Access-Control-Allow-Headers'] = 'Content-Type';
+  }
+  return h;
 }
-function html(body, status = 200) {
-  return new Response(body, { status, headers: { ...CORS, 'content-type': 'text/html; charset=utf-8' } });
+function json(data, status = 200, request = null) {
+  return new Response(JSON.stringify(data, null, 1), { status, headers: { ...corsFor(request), 'content-type': 'application/json; charset=utf-8' } });
 }
-function md(body, status = 200) {
-  return new Response(body, { status, headers: { ...CORS, 'content-type': 'text/markdown; charset=utf-8' } });
+function nonce() {
+  const a = new Uint8Array(16);
+  crypto.getRandomValues(a);
+  return btoa(String.fromCharCode(...a));
+}
+function html(body, status = 200, request = null) {
+  const n = nonce();
+  // CSP с nonce: разрешаем только наш статический inline-скрипт, без unsafe-inline/unsafe-eval.
+  const csp = "default-src 'self'; script-src 'nonce-" + n + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+  const out = body.replace(/<script(?![^>]*\bnonce=)/g, '<script nonce="' + n + '"');
+  return new Response(out, { status, headers: { ...corsFor(request), 'content-type': 'text/html; charset=utf-8', 'Content-Security-Policy': csp } });
+}
+function md(body, status = 200, request = null) {
+  return new Response(body, { status, headers: { ...corsFor(request), 'content-type': 'text/markdown; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" } });
+}
+function clientIp(request) {
+  return request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
+}
+async function rateLimit(env, request, scope, limit) {
+  const bucket = Math.floor(Date.now() / 3600000);
+  const key = 'rl:' + scope + ':' + clientIp(request) + ':' + bucket;
+  const cur = await kvGet(env, key) || { n: 0 };
+  if (cur.n >= limit) return false;
+  await kvPut(env, key, { n: cur.n + 1, exp: Date.now() + 3600000 });
+  return true;
 }
 function uuid() {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
@@ -67,10 +104,21 @@ async function kvPut(env, key, value) {
   await env.FV_DATA.put(key, JSON.stringify(value));
 }
 
+function redactProject(p) {
+  const id = String(p.id || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 36);
+  return {
+    id, name: 'Project ' + id.slice(0, 8),
+    vertical: ['saas_b2b','marketplace','local_service','ecom_dtc','hardware'].includes(p.vertical) ? p.vertical : 'custom',
+    status: ['draft','running','completed','failed'].includes(p.status) ? p.status : 'draft',
+    verdict: ['go','caution','no_go'].includes(p.verdict) ? p.verdict : null,
+    score: Number.isFinite(p.score) ? p.score : null,
+    created_at: String(p.created_at || '').slice(0, 25)
+  };
+}
 async function listProjects(env) {
   const list = await env.FV_DATA.list({ prefix: 'project:' });
   const out = [];
-  for (const k of list.keys) out.push(await kvGet(env, k.name));
+  for (const k of list.keys) { const p = await kvGet(env, k.name); if (p) out.push(redactProject(p)); }
   return out.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
 }
 
@@ -85,26 +133,30 @@ function factorScores(score) {
 }
 
 async function handle(request, env) {
+  const J = (data, status = 200) => json(data, status, request);
+  const H = (markup, status = 200) => html(markup, status, request);
+  const M = (text, status = 200) => md(text, status, request);
   const url = new URL(request.url);
   const path = url.pathname;
   const method = request.method;
-  if (method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (method === 'OPTIONS') return new Response(null, { status: 204, headers: corsFor(request) });
 
-  if (path === '/' || path === '/index.html') return html(LANDING_HTML);
-  if (path === '/dashboard' || path === '/dashboard.html') return html(DASHBOARD_HTML);
-  if (path === '/design.md') return md(DESIGN_MD);
-  if (path === '/skill.md') return md(SKILL_MD);
-  if (path === '/wiki/INDEX.md') return md(WIKI_INDEX_MD);
-  if (path === '/llms.txt') return md(LLMS_TXT);
+  if (path === '/' || path === '/index.html') return H(LANDING_HTML);
+  if (path === '/dashboard' || path === '/dashboard.html') return H(DASHBOARD_HTML);
+  if (path === '/design.md') return M(DESIGN_MD);
+  if (path === '/skill.md') return M(SKILL_MD);
+  if (path === '/wiki/INDEX.md') return M(WIKI_INDEX_MD);
+  if (path === '/llms.txt') return M(LLMS_TXT);
   if (path === '/health' || path === '/api/v1/health')
-    return json({ status: 'healthy', version: '0.2.0', service: 'founder-validation', edge: 'cloudflare-worker', time: new Date().toISOString() });
+    return J({ status: 'healthy', version: '0.2.0', service: 'founder-validation', edge: 'cloudflare-worker', time: new Date().toISOString() });
   if (path === '/api/v1/agents')
-    return json({ agents: AGENTS.map(([name, description, version]) => ({ name, description, version })), execution_order: AGENTS.map(a => a[0]) });
+    return J({ agents: AGENTS.map(([name, description, version]) => ({ name, description, version })), execution_order: AGENTS.map(a => a[0]) });
 
   if (path === '/api/v1/reality-check' && method === 'POST') {
+    if (!(await rateLimit(env, request, 'reality', 30))) return J({ error: 'Rate limit exceeded' }, 429);
     const body = await request.json();
     const idea = String(body.idea_text || '');
-    if (idea.length < 50) return json({ error: 'idea_text must be at least 50 characters' }, 400);
+    if (idea.length < 50 || idea.length > 5000) return J({ error: 'idea_text must be 50-5000 characters' }, 400);
     const score = scoreIdea(idea);
     const id = uuid();
     const result = {
@@ -116,33 +168,37 @@ async function handle(request, env) {
       scan_id: id, expires_at: new Date(Date.now() + 7 * 864e5).toISOString(), synthetic: true,
     };
     await kvPut(env, 'scan:' + id, result);
-    return json(result, 201);
+    return J(result, 201);
   }
 
   if (path === '/api/v1/projects' && method === 'POST') {
+    if (!(await rateLimit(env, request, 'projects', 10))) return J({ error: 'Rate limit exceeded' }, 429);
     const body = await request.json();
     const idea = String(body.idea_text || '');
-    if (idea.length < 20) return json({ error: 'idea_text too short' }, 400);
+    if (idea.length < 20 || idea.length > 5000) return J({ error: 'idea_text must be 20-5000 characters' }, 400);
+    const vertical = ['saas_b2b','marketplace','local_service','ecom_dtc','hardware','auto'].includes(body.vertical) ? body.vertical : 'auto';
+    const geography = String(body.target_geography || 'US').slice(0, 60);
     const p = {
       id: uuid(), user_id: 'demo-user', name: idea.slice(0, 60), idea_text: idea,
-      vertical: body.vertical || 'auto', target_geography: body.target_geography || 'US',
+      vertical, target_geography: geography,
       founder_context: body.founder_context || {}, status: 'draft',
       created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
     };
     await kvPut(env, 'project:' + p.id, p);
-    return json(p, 201);
+    return J(redactProject(p), 201);
   }
   if (path === '/api/v1/projects' && method === 'GET') {
     const projects = await listProjects(env);
-    return json({ projects, total: projects.length, page: 1, page_size: 100, total_pages: 1 });
+    return J({ projects, total: projects.length, page: 1, page_size: 100, total_pages: 1 });
   }
   const pm = path.match(/^\/api\/v1\/projects\/([^/]+)(?:\/(validate|report|status|panel))?$/);
   if (pm) {
     const id = pm[1], action = pm[2];
     const p = await kvGet(env, 'project:' + id);
-    if (!p) return json({ error: 'Project not found' }, 404);
-    if (!action) return json(p);
+    if (!p) return J({ error: 'Project not found' }, 404);
+    if (!action) return J(redactProject(p));
     if (action === 'validate' && method === 'POST') {
+      if (!(await rateLimit(env, request, 'validate', 10))) return J({ error: 'Rate limit exceeded' }, 429);
       const score = scoreIdea(p.idea_text);
       const report = {
         id: uuid(), project_id: id, version: 1, viability_score: score, verdict: verdict(score),
@@ -164,18 +220,18 @@ async function handle(request, env) {
       p.status = 'completed'; p.updated_at = new Date().toISOString();
       await kvPut(env, 'project:' + id, p);
       await kvPut(env, 'report:' + id, report);
-      return json(report, 201);
+      return J(report, 201);
     }
     if (action === 'report') {
       const r = await kvGet(env, 'report:' + id);
-      return r ? json(r) : json({ error: 'Report not found. Run /validate first.' }, 404);
+      return r ? J(r) : J({ error: 'Report not found. Run /validate first.' }, 404);
     }
     if (action === 'status') {
       const r = await kvGet(env, 'report:' + id);
-      return json({ project_id: id, status: p.status, progress: r ? {} : { synthesis: p.status }, agent_runs: [], current_report_id: r ? r.id : null, estimated_completion_seconds: 0 });
+      return J({ project_id: id, status: p.status, progress: r ? {} : { synthesis: p.status }, agent_runs: [], current_report_id: r ? r.id : null, estimated_completion_seconds: 0 });
     }
     if (action === 'panel') {
-      return json({ session_id: uuid(), n_personas: 50, method: 'ssr_v1',
+      return J({ session_id: uuid(), n_personas: 50, method: 'ssr_v1',
         buy_rate_distribution: { demo: 0.37 }, buy_rate_ci: { demo: [0.24, 0.51] },
         objection_themes: [{ theme: 'price too high', count: 12 }], workflow_gap_map: {},
         variant_rankings: [], price_sensitivity: { pmc: 19, opp: 29, ipp: 38, pme: 59 },
@@ -185,9 +241,9 @@ async function handle(request, env) {
     }
   }
 
-  if (path === '/api/v1/calibration') {
+  if (path === '/api/v1/calibration' && method === 'GET') {
     const real = await kvGet(env, 'calibration:events') || [];
-    return json({
+    return J({
       backtests: [...DEMO_BACKTESTS, ...real],
       aggregate_metrics: { mae_buy_rate: 0.182, directional_accuracy: 0.87, objection_recall: 0.91, price_range_coverage: 0.76, synthetic: true },
       human_ceiling: { human_mae: 0.124, our_mae: 0.182, gap: 0.058, synthetic: true },
@@ -195,21 +251,24 @@ async function handle(request, env) {
     });
   }
   if (path === '/api/v1/calibration' && method === 'POST') {
+    if (!env.CALIBRATION_WRITE_KEY || request.headers.get('X-FV-Write-Key') !== env.CALIBRATION_WRITE_KEY)
+      return J({ error: 'Write key required' }, 403);
+    if (!(await rateLimit(env, request, 'calibration', 20))) return J({ error: 'Rate limit exceeded' }, 429);
     const body = await request.json();
     const events = await kvGet(env, 'calibration:events') || [];
     events.push({ ...body, recorded_at: new Date().toISOString(), synthetic: false });
     await kvPut(env, 'calibration:events', events);
-    return json({ ok: true, total: events.length }, 201);
+    return J({ ok: true, total: events.length }, 201);
   }
   if (path === '/api/v1/benchmarks')
-    return json({ benchmarks: DEMO_BENCHMARKS, note: 'Demonstration values. Verify sources before commercial use.' });
+    return J({ benchmarks: DEMO_BENCHMARKS, note: 'Demonstration values. Verify sources before commercial use.' });
 
-  return json({ error: 'Not found', path }, 404);
+  return J({ error: 'Not found', path }, 404);
 }
 
 export default {
   async fetch(request, env) {
     try { return await handle(request, env); }
-    catch (e) { return json({ error: 'Internal error', message: String(e) }, 500); }
+    catch (e) { return J({ error: 'Internal error' }, 500); }
   }
 };

@@ -27,3 +27,19 @@ def test_no_mock_claims_about_calibration_in_spec():
     spec = (ROOT / "SERVICE_SPEC.md").read_text(encoding="utf-8")
     assert "Published backtests" in spec
     assert "calibration" in spec.lower()
+
+
+def test_dashboard_has_no_dangerous_dom_sinks():
+    html = (ROOT / "web" / "dashboard.html").read_text(encoding="utf-8")
+    for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "onclick="):
+        assert sink not in html, sink
+
+
+def test_worker_has_csp_rate_limit_and_redaction():
+    tpl = (ROOT / "worker" / "src" / "index.template.js").read_text(encoding="utf-8")
+    assert "Content-Security-Policy" in tpl
+    assert "rateLimit(env" in tpl
+    assert "redactProject" in tpl
+    assert "X-FV-Write-Key" in tpl
+    assert "'unsafe-eval'" not in tpl
+    assert "path === '/api/v1/calibration' && method === 'GET'" in tpl
