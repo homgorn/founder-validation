@@ -4,88 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Founder Validation Service - калибрированная проверка бизнес-идей: 10 агентов, реальные источники, панель SSR и публичные бэктесты.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Founder Validation Service - дашборд</title>
-<style>
-:root{
-  --bg:#ffffff; --bg2:#f6faf8; --card:#ffffff; --card2:#f6faf8;
-  --line:#e7e5e4; --txt:#1c1917; --muted:#78716c; --accent:#047857;
-  --cyan:#0d9488; --amber:#b45309; --red:#dc2626; --green:#047857;
-  --radius:10px; --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:var(--font);line-height:1.5}
-button,input,select,textarea{font-family:inherit}
-a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{display:flex;min-height:100vh}
-.side{width:232px;flex:none;background:linear-gradient(180deg,#f6faf8,#ffffff);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:26px;padding:0 6px}
-.brand .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px}
-.brand b{font-size:14px}
-.brand small{display:block;color:var(--muted);font-size:11px}
-.nav{display:flex;flex-direction:column;gap:4px}
-.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:8px;cursor:pointer;text-align:left;font-size:13px}
-.nav button:hover{background:var(--card2);color:var(--txt)}
-.nav button.active{background:linear-gradient(90deg,#d1fae5,#e4f6f2);color:#065f46;font-weight:600;box-shadow:inset 2px 0 0 var(--accent)}
-.nav .ic{width:20px;text-align:center;font-size:15px}
-.side .foot{margin-top:30px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:11px;color:var(--muted)}
-.side .foot b{color:var(--green)}
-.main{flex:1;min-width:0;padding:22px 28px 60px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
-.top h2{margin:0;font-size:19px}
-.top .sub{color:var(--muted);font-size:12px}
-.btn{border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:12px;background:var(--card);color:var(--txt)}
-.btn:hover{background:var(--card2);border-color:#d1fae5}
-.btn.primary{background:#065f46;color:#fff;border-color:#065f46}
-.btn.sm{padding:6px 10px;font-size:11px}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:11px;border:1px solid var(--line);background:var(--card)}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px #a7f3d0}
-.grid{display:grid;gap:16px}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 0 0 1px rgba(6,60,46,.03),0 20px 40px -16px rgba(6,60,46,.25)}
-.card h3{margin:0 0 4px;font-size:14px}
-.card .k{font-size:11px;color:var(--muted)}
-.stat{font-size:28px;font-weight:700;letter-spacing:-.04em;margin:8px 0 2px}
-.stat .unit{font-size:13px;color:var(--muted);font-weight:500}
-.delta{font-size:11px;color:var(--green)}
-.answer{background:linear-gradient(120deg,#e4f6f2,#f6faf8);border:1px solid #d1fae5;border-radius:10px;padding:16px 18px;margin-bottom:18px}
-.answer h1{font-size:17px;margin:0 0 6px}
-.answer p{margin:0;color:var(--text-tertiary,#57534e);font-size:13px;max-width:980px}
-.section{display:none}
-.section.show{display:block}
-.bar{height:7px;border-radius:99px;background:#e4f6f2;overflow:hidden;margin-top:6px}
-.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--cyan))}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
-tr:hover td{background:#f6faf8}
-.tag{border-radius:999px;padding:3px 9px;font-size:10px;border:1px solid var(--line)}
-.tag.go{color:#047857;border-color:#a7f3d0;background:#ecfdf5}
-.tag.caution{color:#b45309;border-color:#fde68a;background:#fffbeb}
-.tag.no_go{color:#dc2626;border-color:#fecaca;background:#fef2f2}
-.tag.run{color:#0d9488;border-color:#99f6e4;background:#f0fdfa}
-.form{display:grid;gap:12px;grid-template-columns:1fr 180px 150px auto;align-items:end}
-.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
-input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:10px 12px;font-size:12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-textarea{min-height:90px;resize:vertical}
-.gauge{display:flex;align-items:center;gap:20px}
-.gauge svg{width:120px;height:120px;flex:none;transform:rotate(-90deg)}
-.gauge .num{font-size:32px;font-weight:800}
-.agent-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.agent-row:last-child{border:0}
-.agent-row .name{width:180px;font-size:12px}
-.agent-row .st{width:90px;font-size:10px;color:var(--muted);text-transform:uppercase}
-.agent-row .bar{flex:1}
-.log{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#57534e;background:#f6faf8;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:220px;overflow:auto;white-space:pre-wrap}
-.note{font-size:11px;color:var(--muted);margin-top:10px}
-.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
-.kv span:first-child{color:var(--muted)}
-@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
-@media(max-width:720px){.wrap{display:block}.side{width:100%;height:auto;position:static;padding:12px}.nav{flex-direction:row;overflow:auto}.nav button{width:auto;white-space:nowrap}.side .foot{display:none}.main{padding:14px}.g4{grid-template-columns:1fr}}
-</style>
+<link rel="stylesheet" href="/assets/dashboard.css">
 </head>
 <body>
 <div class="wrap">
@@ -105,7 +26,7 @@ textarea{min-height:90px;resize:vertical}
   <main class="main">
     <div class="top">
       <div><h2 id="title">Обзор сервиса</h2><div class="sub">Управление валидацией бизнес-идей в одном экране</div></div>
-      <div style="display:flex;gap:8px;align-items:center">
+      <div class="cs228086396">
         <span class="pill"><i class="dot"></i> сервис активен</span>
         <button class="btn primary" data-action="go-projects">+ Новая проверка</button>
       </div>
@@ -113,29 +34,29 @@ textarea{min-height:90px;resize:vertical}
 
     <div class="answer">
       <h1>Founder Validation Service - калибрированная проверка бизнес-идей</h1>
-      <p>Founder Validation Service проверяет бизнес-идею десятью агентами, объединяет реальные рыночные данные с панелью SSR и показывает вердикт Go / Caution / No-Go по шкале 0–100. Публичные бэктесты сравнивают предсказания панели с реальными продажами и честно указывают разрыв с человеческой панелью.</p>
+      <p>Founder Validation Service проверяет бизнес-идею десятью агентами, объединяет доступные данные с панелью SSR и показывает вердикт Go / Caution / No-Go по шкале 0-100. Демонстрационные бэктесты помечены synthetic; реальные значения появятся после предпродажи.</p>
     </div>
 
     <!-- OVERVIEW -->
     <section class="section show" id="overview">
       <div class="grid g4">
-        <div class="card"><div class="k">Проектов всего</div><div class="stat" id="kProjects">-</div><div class="delta">+2 за неделю</div></div>
+        <div class="card"><div class="k">Проектов всего</div><div class="stat" id="kProjects">-</div><div class="delta">без текста идей в API</div></div>
         <div class="card"><div class="k">Средний verdict score</div><div class="stat" id="kScore">-<span class="unit"> /100</span></div><div class="delta" id="kScoreNote">по завершённым</div></div>
         <div class="card"><div class="k">Агентов в пайплайне</div><div class="stat" id="kAgents">-</div><div class="delta">10 параллельных агентов</div></div>
         <div class="card"><div class="k">Калибровка (MAE)</div><div class="stat" id="kMae">-<span class="unit"> pp</span></div><div class="delta" id="kMaeNote">человеческий потолок -</div></div>
       </div>
-      <div class="grid g2" style="margin-top:16px">
-        <div class="card"><h3>Факторы оценки</h3><div class="k">Средние баллы по завершённым проектам</div><div id="factorBars" style="margin-top:14px"></div></div>
-        <div class="card"><h3>Последние проекты</h3><div class="k">Нажмите на строку, чтобы открыть отчёт</div><table style="margin-top:10px"><thead><tr><th>Идея</th><th>Вердикт</th><th>Score</th><th>Дата</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+      <div class="grid g2 cs191428554">
+        <div class="card"><h3>Факторы оценки</h3><div class="k">Средние баллы по завершённым проектам</div><div id="factorBars" class="cs184184699"></div></div>
+        <div class="card"><h3>Последние проекты</h3><div class="k">Нажмите на строку, чтобы открыть отчёт</div><table class="cs50513310"><thead><tr><th>Проект</th><th>Вердикт</th><th>Score</th><th>Дата</th></tr></thead><tbody id="recentRows"></tbody></table></div>
       </div>
-      <div class="card" style="margin-top:16px"><h3>Статус агентов</h3><div class="k">Последний запуск пайплайна</div><div id="agentList" style="margin-top:8px"></div></div>
+      <div class="card cs191428554"><h3>Статус агентов</h3><div class="k">Последний запуск пайплайна</div><div id="agentList" class="cs57651804"></div></div>
     </section>
 
     <!-- PROJECTS -->
     <section class="section" id="projects">
       <div class="card">
         <h3>Новая проверка идеи</h3><div class="k">Опишите идею одним абзацем - как в reality check</div>
-        <div class="form" style="margin-top:14px">
+        <div class="form cs184184699">
           <div class="field"><label>Идея</label><textarea id="newIdea" placeholder="Например: сервис подбора коучей для IT-специалистов с оплатой по результату…"></textarea></div>
           <div class="field"><label>Вертикаль</label><select id="newVertical"><option value="saas_b2b">SaaS B2B</option><option value="marketplace">Маркетплейс</option><option value="local_service">Локальный сервис</option><option value="ecom_dtc">E-com DTC</option><option value="hardware">Hardware / CPG</option></select></div>
           <div class="field"><label>География</label><input id="newGeo" value="US"></div>
@@ -143,25 +64,25 @@ textarea{min-height:90px;resize:vertical}
         </div>
         <div class="note" id="createNote">Демо-режим: проект создаётся локально. При подключённом API - сохраняется в KV и запускает пайплайн.</div>
       </div>
-      <div class="card" style="margin-top:16px"><h3>Все проекты</h3><table style="margin-top:10px"><thead><tr><th>Название</th><th>Вертикаль</th><th>Статус</th><th>Вердикт</th><th></th></tr></thead><tbody id="allRows"></tbody></table></div>
+      <div class="card cs191428554"><h3>Все проекты</h3><table class="cs50513310"><thead><tr><th>Название</th><th>Вертикаль</th><th>Статус</th><th>Вердикт</th><th></th></tr></thead><tbody id="allRows"></tbody></table></div>
     </section>
 
     <!-- PIPELINE -->
     <section class="section" id="pipeline">
       <div class="grid g2">
-        <div class="card"><h3>Пайплайн агентов</h3><div class="k">10 агентов · параллельно · с цитатами</div><div id="pipeAgents" style="margin-top:12px"></div>
-          <button class="btn" style="margin-top:14px" data-action="simulate">▶ Запустить / обновить статус</button>
+        <div class="card"><h3>Пайплайн агентов</h3><div class="k">10 агентов · параллельно · с цитатами</div><div id="pipeAgents" class="cs238023849"></div>
+          <button class="btn cs184184699" data-action="simulate">▶ Запустить / обновить статус</button>
         </div>
         <div class="card"><h3>Отчёт</h3><div class="k">Вердикт вычисляется из чисел, не пишется вручную</div>
-          <div class="gauge" style="margin-top:16px">
+          <div class="gauge cs191428554">
             <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="#26365c" stroke-width="10" fill="none"/><circle id="gaugeArc" cx="60" cy="60" r="50" stroke="url(#gg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d8bff"/><stop offset="1" stop-color="#3fd9c4"/></linearGradient></defs></svg>
             <div><div class="num" id="gaugeNum">-</div><div class="k" id="gaugeVerdict">вердикт</div></div>
           </div>
-          <div id="pivotList" style="margin-top:14px"></div>
+          <div id="pivotList" class="cs184184699"></div>
         </div>
       </div>
-      <div class="card" style="margin-top:16px"><h3>План на 30 дней</h3><div id="actionPlan" class="grid g4"></div></div>
-      <div class="card" style="margin-top:16px"><h3>Лог выполнения</h3><div class="log" id="log">Ожидание запуска…</div></div>
+      <div class="card cs191428554"><h3>План на 30 дней</h3><div id="actionPlan" class="grid g4"></div></div>
+      <div class="card cs191428554"><h3>Лог выполнения</h3><div class="log" id="log">Ожидание запуска…</div></div>
     </section>
 
     <!-- CALIBRATION -->
@@ -172,7 +93,7 @@ textarea{min-height:90px;resize:vertical}
         <div class="card"><div class="k">Точность ранжирования</div><div class="stat" id="cDir">-<span class="unit">%</span></div><div class="delta">какой вариант лучше</div></div>
         <div class="card"><div class="k">Покрытие цены</div><div class="stat" id="cPrice">-<span class="unit">%</span></div><div class="delta">PMC–PME содержит реальную цену</div></div>
       </div>
-      <div class="card" style="margin-top:16px"><h3>Бэктесты</h3><div class="k">Предсказание зафиксировано до реального исхода</div><table style="margin-top:10px"><thead><tr><th>Дата</th><th>Тип идеи</th><th>Предсказано</th><th>Реально</th><th>N</th><th>Ошибка</th></tr></thead><tbody id="backtestRows"></tbody></table>
+      <div class="card cs191428554"><h3>Бэктесты</h3><div class="k">Предсказание зафиксировано до реального исхода</div><table class="cs50513310"><thead><tr><th>Дата</th><th>Тип идеи</th><th>Предсказано</th><th>Реально</th><th>N</th><th>Ошибка</th></tr></thead><tbody id="backtestRows"></tbody></table>
         <div class="note">Честность вместо маркетинга: демонстрационные строки помечены как synthetic. Реальные записи добавляются через API калибровки (опт-ин подключение Stripe / Shopify / pre-sale).</div>
       </div>
     </section>
@@ -180,7 +101,7 @@ textarea{min-height:90px;resize:vertical}
     <!-- BENCHMARKS -->
     <section class="section" id="benchmarks">
       <div class="card"><h3>Бенчмарки по вертикалям</h3><div class="k">CAC, LTV, churn, маржа - процентили p25 / p50 / p75</div>
-        <table style="margin-top:10px"><thead><tr><th>Вертикаль</th><th>Метрика</th><th>p25</th><th>p50</th><th>p75</th><th>Источник</th></tr></thead><tbody id="benchRows"></tbody></table>
+        <table class="cs50513310"><thead><tr><th>Вертикаль</th><th>Метрика</th><th>p25</th><th>p50</th><th>p75</th><th>Источник</th></tr></thead><tbody id="benchRows"></tbody></table>
         <div class="note">Источник данных бенчмарков должен быть проверен перед коммерческим использованием. Сейчас - демонстрационные значения.</div>
       </div>
     </section>
@@ -188,8 +109,8 @@ textarea{min-height:90px;resize:vertical}
     <!-- HEALTH -->
     <section class="section" id="health">
       <div class="grid g2">
-        <div class="card"><h3>Авто-проверка здоровья</h3><div class="k">python scripts/health_check.py</div><div id="healthList" style="margin-top:12px"></div></div>
-        <div class="card"><h3>API эндпоинты</h3><div class="k">Доступны на поддомене</div><div class="log" id="endpointList" style="margin-top:12px"></div></div>
+        <div class="card"><h3>Авто-проверка здоровья</h3><div class="k">python scripts/health_check.py</div><div id="healthList" class="cs238023849"></div></div>
+        <div class="card"><h3>API эндпоинты</h3><div class="k">Доступны на поддомене</div><div class="log cs238023849" id="endpointList"></div></div>
       </div>
     </section>
   </main>
@@ -306,10 +227,10 @@ function render() {
 
   const fb = $('factorBars'); clear(fb);
   Object.entries(state.factors).forEach(([k, v]) => {
-    const wrap = node('div'); wrap.style.marginBottom = '9px';
-    const line = node('div'); line.style.display = 'flex'; line.style.justifyContent = 'space-between'; line.style.fontSize = '12px';
+    const wrap = node('div'); wrap.className = 'cs-mb9';
+    const line = node('div'); line.className = 'cs-line';
     line.appendChild(node('span', '', k)); line.appendChild(node('b', '', v));
-    const bar = node('div', 'bar'); const fill = node('i'); fill.style.width = Math.max(0, Math.min(100, v)) + '%'; bar.appendChild(fill);
+    const bar = node('div', 'bar'); const fill = node('i'); fill.className = 'w' + Math.max(0, Math.min(100, Math.round(v))); bar.appendChild(fill);
     wrap.appendChild(line); wrap.appendChild(bar); fb.appendChild(wrap);
   });
 
@@ -373,7 +294,7 @@ function renderProjectRows(tbody, rows, clickable) {
   rows.forEach(p => {
     const tr = node('tr');
     if (clickable) {
-      tr.style.cursor = 'pointer';
+      tr.className = 'cs-click';
       tr.addEventListener('click', () => openProject(p.id));
     }
     tr.appendChild(node('td', '', p.name));
@@ -398,7 +319,7 @@ function renderAgents(id, list) {
     row.appendChild(node('div', 'name', a.name));
     row.appendChild(node('div', 'st', a.status));
     const bar = node('div', 'bar'); const fill = node('i');
-    fill.style.width = pct + '%'; fill.style.background = col; bar.appendChild(fill);
+    fill.className = 'w' + pct + ' ' + (col === 'var(--green)' ? 'cs-cgreen' : col === 'var(--cyan)' ? 'cs-ccyan' : 'cs-cmuted'); bar.appendChild(fill);
     row.appendChild(bar); host.appendChild(row);
   });
 }

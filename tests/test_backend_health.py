@@ -43,3 +43,15 @@ def test_worker_has_csp_rate_limit_and_redaction():
     assert "X-FV-Write-Key" in tpl
     assert "'unsafe-eval'" not in tpl
     assert "path === '/api/v1/calibration' && method === 'GET'" in tpl
+    assert "style-src 'self'" in tpl
+    assert "require-trusted-types-for" in tpl
+    assert "expirationTtl" in tpl
+    assert "/api/v1/audit" in tpl
+
+
+def test_docs_and_security_plan_exist():
+    for rel in ("SECURITY_PLAN.md", "docs/overview.md", "docs/quickstart.md",
+                "docs/dashboard.md", "docs/api.md", "docs/security.md",
+                "docs/faq.md", "docs/troubleshooting.md", "web/docs.html",
+                "web/assets/docs.css"):
+        assert (ROOT / rel).exists(), rel

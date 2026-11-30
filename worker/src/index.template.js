@@ -6,6 +6,17 @@
  */
 const LANDING_HTML = `__LANDING_HTML__`;
 const DASHBOARD_HTML = `__DASHBOARD_HTML__`;
+const SITE_CSS = `__SITE_CSS__`;
+const DASH_CSS = `__DASH_CSS__`;
+const DOCS_HTML = `__DOCS_HTML__`;
+const DOCS_CSS = `__DOCS_CSS__`;
+const DOC_OVERVIEW = `__DOC_OVERVIEW__`;
+const DOC_QUICKSTART = `__DOC_QUICKSTART__`;
+const DOC_DASHBOARD = `__DOC_DASHBOARD__`;
+const DOC_API = `__DOC_API__`;
+const DOC_SECURITY = `__DOC_SECURITY__`;
+const DOC_FAQ = `__DOC_FAQ__`;
+const DOC_TROUBLESHOOTING = `__DOC_TROUBLESHOOTING__`;
 const DESIGN_MD = `__DESIGN_MD__`;
 const SKILL_MD = `__SKILL_MD__`;
 const WIKI_INDEX_MD = `__WIKI_INDEX_MD__`;
@@ -65,12 +76,15 @@ function nonce() {
 function html(body, status = 200, request = null) {
   const n = nonce();
   // CSP с nonce: разрешаем только наш статический inline-скрипт, без unsafe-inline/unsafe-eval.
-  const csp = "default-src 'self'; script-src 'nonce-" + n + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+  const csp = "default-src 'self'; script-src 'nonce-" + n + "'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests";
   const out = body.replace(/<script(?![^>]*\bnonce=)/g, '<script nonce="' + n + '"');
   return new Response(out, { status, headers: { ...corsFor(request), 'content-type': 'text/html; charset=utf-8', 'Content-Security-Policy': csp } });
 }
 function md(body, status = 200, request = null) {
   return new Response(body, { status, headers: { ...corsFor(request), 'content-type': 'text/markdown; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" } });
+}
+function css(body, status = 200, request = null) {
+  return new Response(body, { status, headers: { ...corsFor(request), 'content-type': 'text/css; charset=utf-8', 'Content-Security-Policy': "default-src 'none'" } });
 }
 function clientIp(request) {
   return request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
@@ -100,8 +114,21 @@ async function kvGet(env, key) {
   const raw = await env.FV_DATA.get(key);
   return raw ? JSON.parse(raw) : null;
 }
-async function kvPut(env, key, value) {
-  await env.FV_DATA.put(key, JSON.stringify(value));
+async function kvPut(env, key, value, ttlSeconds = null) {
+  const opts = ttlSeconds ? { expirationTtl: ttlSeconds } : {};
+  await env.FV_DATA.put(key, JSON.stringify(value), opts);
+}
+async function audit(env, request, action) {
+  const day = new Date().toISOString().slice(0, 10);
+  const entry = { action, day, actor: 'ip-' + hash(clientIp(request)).toString(16), at: new Date().toISOString() };
+  const key = 'audit:' + day + ':' + uuid();
+  await kvPut(env, key, entry, 30 * 86400);
+}
+async function listAudit(env) {
+  const list = await env.FV_DATA.list({ prefix: 'audit:' });
+  const out = [];
+  for (const k of list.keys) { const e = await kvGet(env, k.name); if (e) out.push(e); }
+  return out.slice(-100);
 }
 
 function redactProject(p) {
@@ -143,10 +170,27 @@ async function handle(request, env) {
 
   if (path === '/' || path === '/index.html') return H(LANDING_HTML);
   if (path === '/dashboard' || path === '/dashboard.html') return H(DASHBOARD_HTML);
+  if (path === '/favicon.svg' || path === '/favicon.ico') {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#065f46"/><text x="16" y="22" font-family="sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">F</text></svg>';
+    return new Response(svg, { status: 200, headers: { ...corsFor(request), 'content-type': 'image/svg+xml', 'Content-Security-Policy': "default-src 'none'" } });
+  }
+  if (path === '/assets/site.css') return css(SITE_CSS, 200, request);
+  if (path === '/assets/dashboard.css') return css(DASH_CSS, 200, request);
+  if (path === '/assets/docs.css') return css(DOCS_CSS, 200, request);
+  if (path === '/docs' || path === '/docs/') return H(DOCS_HTML);
+  if (path === '/docs/overview.md') return M(DOC_OVERVIEW);
+  if (path === '/docs/quickstart.md') return M(DOC_QUICKSTART);
+  if (path === '/docs/dashboard.md') return M(DOC_DASHBOARD);
+  if (path === '/docs/api.md') return M(DOC_API);
+  if (path === '/docs/security.md') return M(DOC_SECURITY);
+  if (path === '/docs/faq.md') return M(DOC_FAQ);
+  if (path === '/docs/troubleshooting.md') return M(DOC_TROUBLESHOOTING);
   if (path === '/design.md') return M(DESIGN_MD);
   if (path === '/skill.md') return M(SKILL_MD);
   if (path === '/wiki/INDEX.md') return M(WIKI_INDEX_MD);
   if (path === '/llms.txt') return M(LLMS_TXT);
+  if (path === '/.well-known/security.txt') return M('Contact: mailto:admin@r00m.ru\nExpires: 2027-11-30T00:00:00Z\nPreferred-Languages: ru, en\nCanonical: https://founder.r00m.ru/.well-known/security.txt\n');
+  if (path === '/robots.txt') return M('User-agent: *\nAllow: /\nAllow: /docs\nDisallow: /api/\nSitemap: https://founder.r00m.ru/sitemap.xml\n');
   if (path === '/health' || path === '/api/v1/health')
     return J({ status: 'healthy', version: '0.2.0', service: 'founder-validation', edge: 'cloudflare-worker', time: new Date().toISOString() });
   if (path === '/api/v1/agents')
@@ -167,7 +211,8 @@ async function handle(request, env) {
       leverage_points: ['Test price with a paid landing page', 'Interview 10 target buyers'],
       scan_id: id, expires_at: new Date(Date.now() + 7 * 864e5).toISOString(), synthetic: true,
     };
-    await kvPut(env, 'scan:' + id, result);
+    await kvPut(env, 'scan:' + id, result, 7 * 86400);
+    await audit(env, request, 'reality-check');
     return J(result, 201);
   }
 
@@ -184,7 +229,8 @@ async function handle(request, env) {
       founder_context: body.founder_context || {}, status: 'draft',
       created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
     };
-    await kvPut(env, 'project:' + p.id, p);
+    await kvPut(env, 'project:' + p.id, p, 7 * 86400);
+    await audit(env, request, 'project-create');
     return J(redactProject(p), 201);
   }
   if (path === '/api/v1/projects' && method === 'GET') {
@@ -218,8 +264,9 @@ async function handle(request, env) {
         created_at: new Date().toISOString(),
       };
       p.status = 'completed'; p.updated_at = new Date().toISOString();
-      await kvPut(env, 'project:' + id, p);
-      await kvPut(env, 'report:' + id, report);
+      await kvPut(env, 'project:' + id, p, 7 * 86400);
+      await kvPut(env, 'report:' + id, report, 7 * 86400);
+      await audit(env, request, 'validate:' + id.slice(0, 8));
       return J(report, 201);
     }
     if (action === 'report') {
@@ -241,6 +288,11 @@ async function handle(request, env) {
     }
   }
 
+  if (path === '/api/v1/audit' && method === 'GET') {
+    if (!env.CALIBRATION_WRITE_KEY || request.headers.get('X-FV-Write-Key') !== env.CALIBRATION_WRITE_KEY)
+      return J({ error: 'Write key required' }, 403);
+    return J({ events: await listAudit(env), note: 'No raw IP or user text stored' });
+  }
   if (path === '/api/v1/calibration' && method === 'GET') {
     const real = await kvGet(env, 'calibration:events') || [];
     return J({
@@ -258,6 +310,7 @@ async function handle(request, env) {
     const events = await kvGet(env, 'calibration:events') || [];
     events.push({ ...body, recorded_at: new Date().toISOString(), synthetic: false });
     await kvPut(env, 'calibration:events', events);
+    await audit(env, request, 'calibration-write');
     return J({ ok: true, total: events.length }, 201);
   }
   if (path === '/api/v1/benchmarks')

@@ -10,8 +10,602 @@ const LANDING_HTML = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Founder Validation - калибрированная проверка бизнес-идеи: 10 агентов, панель покупателей, публичные бэктесты и вердикт за минуты.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Founder Validation - проверь идею, пока она дешёвая</title>
-<style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><i>F</i> Founder Validation</a>
+    <nav class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#how">Как работает</a>
+      <a href="#calibration">Калибровка</a>
+      <a href="#pricing">Цены</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn ghost" href="/dashboard">Дашборд</a>
+      <a class="btn primary" href="#start">Проверить идею</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Калибрированная валидация бизнес-идей</span>
+    <h1 class="cs104594490">Проверь идею, пока она дешёвая.</h1>
+    <p class="lead">Founder Validation прогоняет идею через десять агентов, показывает возражения покупательских персон и считает вердикт по шкале 0-100. Публичные бэктесты честно сравнивают предсказание с человеческим потолком.</p>
+    <div class="hero-cta">
+      <a class="btn primary lg" href="#start">Запустить проверку</a>
+      <a class="btn lg" href="#calibration">Посмотреть калибровку</a>
+    </div>
+
+    <div class="mock" aria-label="Интерфейс дашборда Founder Validation">
+      <div class="bar"><i></i><i></i><i></i><span>founder.r00m.ru/dashboard</span></div>
+      <div class="mock-body">
+        <div class="mock-side"><div class="on">Обзор</div><div>Проекты</div><div>Пайплайн</div><div>Калибровка</div><div>Бенчмарки</div><div>Здоровье</div></div>
+        <div class="mock-main">
+          <div class="mock-kpis">
+            <div class="mock-kpi"><b>68</b><small>Вердикт, баллы из 100</small></div>
+            <div class="mock-kpi"><b>10</b><small>Агентов в пайплайне</small></div>
+            <div class="mock-kpi"><b>18.2</b><small>MAE, процентных пункта</small></div>
+          </div>
+          <div class="mock-chart"><i class="cs35014210"></i><i class="cs252682113"></i><i class="cs161008786"></i><i class="cs87092375"></i><i class="cs252037766"></i><i class="cs142288575"></i><i class="cs261251147"></i><i class="cs145293175"></i><i class="cs193937824"></i><i class="cs19818978"></i></div>
+          <table class="mock-table"><tr><td>Рынок</td><td>70</td><td>Конкуренция</td><td>52</td></tr><tr><td>Спрос</td><td>64</td><td>Экономика</td><td>58</td></tr><tr><td>Защита</td><td>48</td><td>Риск исполнения</td><td>55</td></tr></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logos" aria-label="Вертикали">
+  <div class="wrap">
+    <span>SaaS B2B</span><span>Маркетплейсы</span><span>Локальный бизнес</span><span>E-com DTC</span><span>Hardware</span>
+  </div>
+</section>
+
+<section>
+  <div class="wrap metric">
+    <div><b>10</b></div>
+    <div>
+      <h2>Один запуск. Десять независимых взглядов.</h2>
+      <p class="lead cs184184699">Конкуренты, рынок, спрос, цена, экономика, операции, бренд, запуск, покупательская панель и финальный синтез. Каждый агент пишет только то, что может подтвердить источником.</p>
+      <ul class="checks"><li>Вердикт вычисляется кодом, а не пишется моделью</li><li>Каждое число имеет источник и дату</li><li>Демо-значения помечены как synthetic</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">01 / Обзор</span>
+      <h2 class="cs12904462">Видишь слабые места до вложений.</h2>
+      <p class="lead">Факторы оценки, статус агентов и последние проекты собраны в одном экране. Нажал на строку - получил отчёт с вердиктом и планом на 30 дней.</p>
+      <ul class="checks"><li>Шесть экранов управления в одном дашборде</li><li>Живой и демо-режим без API-ключей</li><li>Адаптив под телефон и клавиатуру</li></ul>
+    </div>
+    <div class="stack">
+      <div class="mini"><div class="row"><b>Фактор</b><b>Балл</b></div><div class="row"><span>Рынок</span><b>70</b></div><div class="row"><span>Конкуренция</span><b>52</b></div><div class="row"><span>Спрос</span><b>64</b></div><div class="row"><span>Экономика</span><b>58</b></div></div>
+      <div class="mini"><div class="row"><b>Проект</b><b>Вердикт</b></div><div class="row"><span>Кофейня, Торонто</span><b>caution</b></div><div class="row"><span>B2B аналитика</span><b>go</b></div><div class="row"><span>DTC бренд</span><b>running</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap feature">
+    <div>
+      <span class="kicker">02 / Метод</span>
+      <h2 class="cs12904462">Найди разрыв. Закрой разрыв. Следи за результатом.</h2>
+      <p class="lead">Агенты ищут жалобы покупателей в публичных отзывах, строят карту позиционирования и называют пустое место, которое можно занять. Затем панель покупателей проверяет новое предложение.</p>
+    </div>
+    <div class="mini cs229147964">
+      <div class="row"><b>Шаг</b><b>Результат</b></div>
+      <div class="row"><span>1. Идея одним абзацем</span><b>структура</b></div>
+      <div class="row"><span>2. 10 агентов параллельно</span><b>цитаты</b></div>
+      <div class="row"><span>3. Панель покупателей</span><b>возражения</b></div>
+      <div class="row"><span>4. UNIT-экономика</span><b>цифры</b></div>
+      <div class="row"><span>5. Синтез и вердикт</span><b>план на 30 дней</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <span class="kicker">03 / Независимые оценки</span>
+      <h2 class="cs12904462">Одна идея - десять ответов.</h2>
+      <p class="lead">Вместо одного мнения модели вы получаете десять независимых взглядов: рынок, конкуренты, спрос, цена, маржа, ограничения, команда, поставщики, покупатели и финальный вердикт.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card soft"><span class="kicker">Покупатели</span><h3 class="cs130731293">50 персон</h3><p>SSR-протокол превращает свободный ответ в распределение вероятностей, а не в один уверенный балл.</p></div>
+      <div class="card soft"><span class="kicker">Экономика</span><h3 class="cs130731293">Чувствительность</h3><p>Цена -10%, объём -20%, затраты +15%. Три сценария считаются кодом до разговора с инвестором.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap feature">
+    <div class="stack">
+      <div class="phone" aria-label="Мобильный вид отчёта"><div class="top"></div><div class="line"></div><div class="line short"></div><div class="line mid"></div><div class="line"></div><div class="line short"></div></div>
+    </div>
+    <div>
+      <span class="kicker">04 / Возражения</span>
+      <h2 class="cs12904462">Следи за каждым возражением покупателя.</h2>
+      <p class="lead">Панель не просто считает «купит - не купит». Она показывает, почему buyer проходит мимо, что его разворачивает и какую формулировку нужно изменить.</p>
+      <ul class="checks"><li>Темы возражений с цитатами и счётчиками</li><li>Карта пропущенных рабочих сценариев</li><li>Ценовая кривая: PMC, OPP, IPP, PME</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap center">
+    <span class="kicker">05 / Калибровка</span>
+    <h2 class="cs43308218">Публичная калибровка вместо обещаний.</h2>
+    <p class="lead cs148131549">Мы показываем ошибку предсказания и человеческий потолок рядом. Если честность - преимущество, она должна быть измеримой.</p>
+    <div class="grid g3">
+      <div class="card"><span class="kicker">MAE панели</span><h3 class="cs130731293">18.2 п.п.</h3><p>Средняя ошибка предсказания buy rate</p></div>
+      <div class="card"><span class="kicker">Human ceiling</span><h3 class="cs130731293">12.4 п.п.</h3><p>Та же задача, вторая человеческая панель</p></div>
+      <div class="card"><span class="kicker">Ранжирование</span><h3 class="cs130731293">87%</h3><p>Точность выбора лучшего варианта</p></div>
+    </div>
+    <p class="muted cs75596203">Демонстрационные значения. Реальные записи добавляются через API после pre-sale или подключения платёжного провайдера.</p>
+  </div>
+</section>
+
+<section id="calibration">
+  <div class="wrap feature">
+    <div>
+      <span class="kicker">06 / Данные</span>
+      <h2 class="cs12904462">Числа, а не настроение.</h2>
+      <p class="lead">Бэктест фиксируется до реального исхода. Каждая строка показывает predicted, actual и размер выборки. Строки без подтверждения помечаются как synthetic.</p>
+    </div>
+    <div class="mini cs80496109">
+      <div class="row"><b>Идея</b><b>Предсказано / реально</b></div>
+      <div class="row"><span>SaaS B2B</span><b>34% / 12%</b></div>
+      <div class="row"><span>Локальное кафе</span><b>67% / 41%</b></div>
+      <div class="row"><span>E-com DTC</span><b>28% / 19%</b></div>
+      <div class="row"><span>Все строки</span><b>synthetic</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center"><span class="kicker">07 / Масштаб</span><h2 class="cs247471458">Цифры продукта без выдуманных задач.</h2></div>
+    <div class="numbers">
+      <div><b>10</b><small>агентов в пайплайне</small></div>
+      <div><b>5</b><small>вертикальных шаблонов</small></div>
+      <div><b>50</b><small>персон в панели по умолчанию</small></div>
+      <div><b>0</b><small>API-ключей для старта</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="center"><span class="kicker">08 / Подход</span><h2 class="cs61692105">Команды, которые решают быстро.</h2></div>
+    <div class="quotes">
+      <div class="quote"><p>Вердикт вычисляется из чисел. Нельзя написать «profitable» руками и обойти проверку.</p><b>Детерминированная логика</b></div>
+      <div class="quote"><p>Каждое утверждение несёт URL источника и дату доступа. Проверка занимает секунды.</p><b>Проверяемые цитаты</b></div>
+      <div class="quote"><p>Калибровка публична. Ошибка видна рядом с человеческим потолком.</p><b>Измеримая честность</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="center"><span class="kicker">09 / Доступ</span><h2 class="cs116417336">Простые условия.</h2><p>Стартовые цены - гипотеза, подтверждённая анализом рынка, но не реальными продажами.</p></div>
+    <div class="price-grid cs52361911">
+      <div class="card price"><span class="kicker">Starter</span><b class="amount">0</b><p>Две быстрые проверки в месяц.</p><ul><li>Viability score</li><li>Короткий отчёт</li><li>Список блокирующих факторов</li></ul><a class="btn" href="#start">Начать бесплатно</a></div>
+      <div class="card price feature"><span class="kicker">Founder</span><b class="amount">49</b><p>Полный отчёт по одной идее.</p><ul><li>10 агентов и панель покупателей</li><li>Три направления разворота</li><li>План на 30 дней и PDF</li><li>Мониторинг 3 месяца</li></ul><a class="btn primary" href="#start">Проверить идею</a></div>
+      <div class="card price"><span class="kicker">Investor</span><b class="amount">499</b><p>Для разговора с инвестором.</p><ul><li>Всё из Founder</li><li>Питч-дек и инвестиционный мемо</li><li>Финансовая модель</li><li>Разбор возражений инвестора</li></ul><a class="btn" href="#start">Запросить</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap narrow">
+    <div class="center"><span class="kicker">10 / Вопросы</span><h2 class="cs37624365">Всё по полочкам.</h2></div>
+    <details open><summary>Это реальные покупатели?</summary><p>Нет. Панель состоит из симулированных персон. Она хороша для поиска возражений, формулировок и сегментов, но не предсказывает конверсию. Buy rate следует читать как верхнюю границу и подтверждать предпродажей.</p></details>
+    <details><summary>Почему вердикт нельзя подделать?</summary><p>Финальный вердикт вычисляется кодом из входных чисел. Если данные отсутствуют, результат - Incomplete, а не optimistic guess.</p></details>
+    <details><summary>Нужны ли API-ключи?</summary><p>Для демо-режима нет. Для реальных данных о конкурентах и рынке нужны ключи соответствующих провайдеров. Все демо-значения помечены.</p></details>
+    <details><summary>Где запущен сервис?</summary><p>На поддомене founder.r00m.ru, на Cloudflare Worker с KV-хранилищем. Дашборд доступен по адресу /dashboard.</p></details>
+    <details><summary>Это финансовый или юридический совет?</summary><p>Нет. Сервис показывает, что проверить и где. Разрешения, налоги и структуру подтверждает профи.</p></details>
+  </div>
+</section>
+
+<section class="band final" id="start">
+  <div class="wrap">
+    <span class="eyebrow">Начни с одного абзаца</span>
+    <h2 class="cs159657055">Сначала проверь. Потом трать.</h2>
+    <p class="lead cs32292626">Создай проект, запусти десять агентов и получи вердикт с планом на 30 дней.</p>
+    <a class="btn primary lg" href="/dashboard">Открыть дашборд</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="#top"><i>F</i> Founder Validation</a><p class="cs238023849">Калибрированная проверка бизнес-идей на границе сети.</p></div>
+      <div><h4>Продукт</h4><a href="#features">Возможности</a><a href="#how">Как работает</a><a href="#calibration">Калибровка</a><a href="#pricing">Цены</a></div>
+      <div><h4>Ресурсы</h4><a href="/dashboard">Дашборд</a><a href="/api/v1/agents">Агенты</a><a href="/api/v1/calibration">API калибровки</a><a href="/health">Здоровье</a></div>
+      <div><h4>Документы</h4><a href="/docs">Гид пользователя</a><a href="/design.md">Дизайн-система</a><a href="/skill.md">Скилл</a><a href="/wiki/INDEX.md">Вики</a><a href="/llms.txt">LLM-индекс</a></div>
+    </div>
+    <div class="foot-bottom"><span>Founder Validation Service. Демо-значения помечены synthetic.</span><span>Обновлено 2026-11-27</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
+`;
+const DASHBOARD_HTML = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Founder Validation Service - калибрированная проверка бизнес-идей: 10 агентов, реальные источники, панель SSR и публичные бэктесты.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Founder Validation Service - дашборд</title>
+<link rel="stylesheet" href="/assets/dashboard.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div class="brand"><div class="logo">FV</div><div><b>Founder Validation</b><small>calibrated · v0.2</small></div></div>
+    <nav class="nav" id="nav">
+      <button data-tab="overview" class="active"><span class="ic">◈</span>Обзор</button>
+      <button data-tab="projects"><span class="ic">▤</span>Проекты</button>
+      <button data-tab="pipeline"><span class="ic">⚙</span>Пайплайн</button>
+      <button data-tab="calibration"><span class="ic">◎</span>Калибровка</button>
+      <button data-tab="benchmarks"><span class="ic">▥</span>Бенчмарки</button>
+      <button data-tab="health"><span class="ic">♥</span>Здоровье</button>
+    </nav>
+    <div class="foot">API: <b id="apiState">checking…</b><br>Данные: Worker KV + публичные API<br>Режим: <span id="mode">demo</span></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div><h2 id="title">Обзор сервиса</h2><div class="sub">Управление валидацией бизнес-идей в одном экране</div></div>
+      <div class="cs228086396">
+        <span class="pill"><i class="dot"></i> сервис активен</span>
+        <button class="btn primary" data-action="go-projects">+ Новая проверка</button>
+      </div>
+    </div>
+
+    <div class="answer">
+      <h1>Founder Validation Service - калибрированная проверка бизнес-идей</h1>
+      <p>Founder Validation Service проверяет бизнес-идею десятью агентами, объединяет доступные данные с панелью SSR и показывает вердикт Go / Caution / No-Go по шкале 0-100. Демонстрационные бэктесты помечены synthetic; реальные значения появятся после предпродажи.</p>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="section show" id="overview">
+      <div class="grid g4">
+        <div class="card"><div class="k">Проектов всего</div><div class="stat" id="kProjects">-</div><div class="delta">без текста идей в API</div></div>
+        <div class="card"><div class="k">Средний verdict score</div><div class="stat" id="kScore">-<span class="unit"> /100</span></div><div class="delta" id="kScoreNote">по завершённым</div></div>
+        <div class="card"><div class="k">Агентов в пайплайне</div><div class="stat" id="kAgents">-</div><div class="delta">10 параллельных агентов</div></div>
+        <div class="card"><div class="k">Калибровка (MAE)</div><div class="stat" id="kMae">-<span class="unit"> pp</span></div><div class="delta" id="kMaeNote">человеческий потолок -</div></div>
+      </div>
+      <div class="grid g2 cs191428554">
+        <div class="card"><h3>Факторы оценки</h3><div class="k">Средние баллы по завершённым проектам</div><div id="factorBars" class="cs184184699"></div></div>
+        <div class="card"><h3>Последние проекты</h3><div class="k">Нажмите на строку, чтобы открыть отчёт</div><table class="cs50513310"><thead><tr><th>Проект</th><th>Вердикт</th><th>Score</th><th>Дата</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+      </div>
+      <div class="card cs191428554"><h3>Статус агентов</h3><div class="k">Последний запуск пайплайна</div><div id="agentList" class="cs57651804"></div></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="card">
+        <h3>Новая проверка идеи</h3><div class="k">Опишите идею одним абзацем - как в reality check</div>
+        <div class="form cs184184699">
+          <div class="field"><label>Идея</label><textarea id="newIdea" placeholder="Например: сервис подбора коучей для IT-специалистов с оплатой по результату…"></textarea></div>
+          <div class="field"><label>Вертикаль</label><select id="newVertical"><option value="saas_b2b">SaaS B2B</option><option value="marketplace">Маркетплейс</option><option value="local_service">Локальный сервис</option><option value="ecom_dtc">E-com DTC</option><option value="hardware">Hardware / CPG</option></select></div>
+          <div class="field"><label>География</label><input id="newGeo" value="US"></div>
+          <button class="btn primary" data-action="create">Создать и запустить</button>
+        </div>
+        <div class="note" id="createNote">Демо-режим: проект создаётся локально. При подключённом API - сохраняется в KV и запускает пайплайн.</div>
+      </div>
+      <div class="card cs191428554"><h3>Все проекты</h3><table class="cs50513310"><thead><tr><th>Название</th><th>Вертикаль</th><th>Статус</th><th>Вердикт</th><th></th></tr></thead><tbody id="allRows"></tbody></table></div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="section" id="pipeline">
+      <div class="grid g2">
+        <div class="card"><h3>Пайплайн агентов</h3><div class="k">10 агентов · параллельно · с цитатами</div><div id="pipeAgents" class="cs238023849"></div>
+          <button class="btn cs184184699" data-action="simulate">▶ Запустить / обновить статус</button>
+        </div>
+        <div class="card"><h3>Отчёт</h3><div class="k">Вердикт вычисляется из чисел, не пишется вручную</div>
+          <div class="gauge cs191428554">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="#26365c" stroke-width="10" fill="none"/><circle id="gaugeArc" cx="60" cy="60" r="50" stroke="url(#gg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d8bff"/><stop offset="1" stop-color="#3fd9c4"/></linearGradient></defs></svg>
+            <div><div class="num" id="gaugeNum">-</div><div class="k" id="gaugeVerdict">вердикт</div></div>
+          </div>
+          <div id="pivotList" class="cs184184699"></div>
+        </div>
+      </div>
+      <div class="card cs191428554"><h3>План на 30 дней</h3><div id="actionPlan" class="grid g4"></div></div>
+      <div class="card cs191428554"><h3>Лог выполнения</h3><div class="log" id="log">Ожидание запуска…</div></div>
+    </section>
+
+    <!-- CALIBRATION -->
+    <section class="section" id="calibration">
+      <div class="grid g4">
+        <div class="card"><div class="k">MAE buy rate</div><div class="stat" id="cMae">-<span class="unit"> pp</span></div><div class="delta">наши предсказания</div></div>
+        <div class="card"><div class="k">Human ceiling</div><div class="stat" id="cHuman">-<span class="unit"> pp</span></div><div class="delta">вторая человеческая панель</div></div>
+        <div class="card"><div class="k">Точность ранжирования</div><div class="stat" id="cDir">-<span class="unit">%</span></div><div class="delta">какой вариант лучше</div></div>
+        <div class="card"><div class="k">Покрытие цены</div><div class="stat" id="cPrice">-<span class="unit">%</span></div><div class="delta">PMC–PME содержит реальную цену</div></div>
+      </div>
+      <div class="card cs191428554"><h3>Бэктесты</h3><div class="k">Предсказание зафиксировано до реального исхода</div><table class="cs50513310"><thead><tr><th>Дата</th><th>Тип идеи</th><th>Предсказано</th><th>Реально</th><th>N</th><th>Ошибка</th></tr></thead><tbody id="backtestRows"></tbody></table>
+        <div class="note">Честность вместо маркетинга: демонстрационные строки помечены как synthetic. Реальные записи добавляются через API калибровки (опт-ин подключение Stripe / Shopify / pre-sale).</div>
+      </div>
+    </section>
+
+    <!-- BENCHMARKS -->
+    <section class="section" id="benchmarks">
+      <div class="card"><h3>Бенчмарки по вертикалям</h3><div class="k">CAC, LTV, churn, маржа - процентили p25 / p50 / p75</div>
+        <table class="cs50513310"><thead><tr><th>Вертикаль</th><th>Метрика</th><th>p25</th><th>p50</th><th>p75</th><th>Источник</th></tr></thead><tbody id="benchRows"></tbody></table>
+        <div class="note">Источник данных бенчмарков должен быть проверен перед коммерческим использованием. Сейчас - демонстрационные значения.</div>
+      </div>
+    </section>
+
+    <!-- HEALTH -->
+    <section class="section" id="health">
+      <div class="grid g2">
+        <div class="card"><h3>Авто-проверка здоровья</h3><div class="k">python scripts/health_check.py</div><div id="healthList" class="cs238023849"></div></div>
+        <div class="card"><h3>API эндпоинты</h3><div class="k">Доступны на поддомене</div><div class="log cs238023849" id="endpointList"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   Founder Validation Service - dashboard logic (vanilla JS)
+   Работает в демо-режиме без API и в живом режиме с /api/v1.
+   ============================================================ */
+const API = '/api/v1';
+let DEMO = true;
+let state = {
+  projects: [],
+  calibration: {
+    backtests: [], mae: 18.2, human: 12.4, dir: 87, price: 76
+  },
+  factors: {market: 70, competition: 52, demand: 64, economics: 58, moat: 48, execution_risk: 55}
+};
+let AGENTS = ['competitor_scout','market_sizer','demand_signals','pricing_intelligence','regulatory','talent_ops','unit_economics','supplier_intel','persona_engine','synthesis'];
+
+const $ = id => document.getElementById(id);
+
+// Безопасное создание DOM-узлов: никакой пользовательский текст не попадает в HTML-парсер.
+function node(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = String(text);
+  return n;
+}
+function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+function go(tab) {
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.section').forEach(sec => sec.classList.toggle('show', sec.id === tab));
+  const titles = {overview:'Обзор сервиса', projects:'Проекты', pipeline:'Пайплайн агентов', calibration:'Калибровка и бэктесты', benchmarks:'Бенчмарки', health:'Здоровье сервиса'};
+  $('title').textContent = titles[tab] || tab;
+}
+$('nav').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && b.dataset.tab) go(b.dataset.tab);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const a = b.dataset.action;
+  if (a === 'go-projects') go('projects');
+  if (a === 'create') createProject();
+  if (a === 'simulate') simulatePipeline();
+});
+
+async function api(path, opts) {
+  try {
+    const r = await fetch(API + path, opts);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } catch (e) { return null; }
+}
+
+// Публичный дашборд НИКОГДА не показывает сырой текст идеи или промпт.
+function redact(p) {
+  const id = String(p.id || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 36);
+  return {
+    id: id,
+    name: 'Проект ' + id.slice(0, 8),
+    vertical: ['saas_b2b','marketplace','local_service','ecom_dtc','hardware'].includes(p.vertical) ? p.vertical : 'custom',
+    status: ['draft','running','completed','failed'].includes(p.status) ? p.status : 'draft',
+    verdict: ['go','caution','no_go'].includes(p.verdict) ? p.verdict : null,
+    score: Number.isFinite(p.score) ? p.score : null,
+    date: String(p.created_at || p.date || '').slice(0, 10)
+  };
+}
+
+async function boot() {
+  const health = await api('/health');
+  const agents = await api('/agents');
+  if (health) {
+    DEMO = false;
+    $('mode').textContent = 'live';
+    $('apiState').textContent = 'online';
+    const projs = await api('/projects');
+    if (projs && Array.isArray(projs.projects)) state.projects = projs.projects.map(redact);
+    const cal = await api('/calibration');
+    if (cal) {
+      const am = cal.aggregate_metrics || {}, hc = cal.human_ceiling || {};
+      state.calibration.mae = +(Number(am.mae_buy_rate || 0) * 100).toFixed(1);
+      state.calibration.human = +(Number(hc.human_mae || 0) * 100).toFixed(1);
+      state.calibration.dir = +(Number(am.directional_accuracy || 0) * 100).toFixed(0);
+      state.calibration.price = +(Number(am.price_range_coverage || 0) * 100).toFixed(0);
+      if (Array.isArray(cal.backtests)) state.calibration.backtests = cal.backtests.map(b => ({
+        date: String(b.date || '').slice(0, 10),
+        type: String(b.idea_type || '').slice(0, 40),
+        pred: Number(b.predicted_buy_rate || 0),
+        actual: Number(b.actual_buy_rate || 0),
+        n: Number(b.sample_size || 0),
+        synthetic: !!b.synthetic
+      }));
+    }
+    if (agents && Array.isArray(agents.execution_order)) AGENTS = agents.execution_order.map(a => String(a).slice(0, 60));
+  } else {
+    $('mode').textContent = 'demo';
+    $('apiState').textContent = 'offline';
+  }
+  render();
+}
+
+function render() {
+  const done = state.projects.filter(p => p.status === 'completed');
+  $('kProjects').textContent = state.projects.length;
+  $('kScore').firstChild.nodeValue = done.length ? Math.round(done.reduce((s, p) => s + (p.score || 0), 0) / done.length) : '-';
+  $('kAgents').textContent = AGENTS.length;
+  $('kMae').firstChild.nodeValue = state.calibration.mae;
+  $('kMaeNote').textContent = 'человеческий потолок ' + state.calibration.human + ' pp';
+
+  const fb = $('factorBars'); clear(fb);
+  Object.entries(state.factors).forEach(([k, v]) => {
+    const wrap = node('div'); wrap.className = 'cs-mb9';
+    const line = node('div'); line.className = 'cs-line';
+    line.appendChild(node('span', '', k)); line.appendChild(node('b', '', v));
+    const bar = node('div', 'bar'); const fill = node('i'); fill.className = 'w' + Math.max(0, Math.min(100, Math.round(v))); bar.appendChild(fill);
+    wrap.appendChild(line); wrap.appendChild(bar); fb.appendChild(wrap);
+  });
+
+  renderProjectRows($('recentRows'), state.projects.slice(0, 5), true);
+  renderProjectRows($('allRows'), state.projects, false);
+
+  renderAgents('agentList', AGENTS.map((a, i) => ({name: a, status: i < 4 ? 'completed' : 'pending'})));
+  renderAgents('pipeAgents', AGENTS.map((a, i) => ({name: a, status: i < 4 ? 'completed' : 'pending'})));
+
+  const top = state.projects.find(p => p.score);
+  const score = top ? top.score : 0;
+  $('gaugeNum').textContent = top ? score : '-';
+  $('gaugeVerdict').textContent = top ? (top.verdict || '-') : 'вердикт';
+  $('gaugeArc').setAttribute('stroke-dashoffset', String(314 - 314 * score / 100));
+
+  const pl = $('pivotList'); clear(pl);
+  [['Сузиться до beachhead-сегмента', 15], ['Дифференцироваться на жалобах конкурентов', 20], ['Провести pre-sale до разработки', 15]].forEach(([n, l]) => {
+    const kv = node('div', 'kv'); kv.appendChild(node('span', '', n)); kv.appendChild(node('b', '', '+' + l)); pl.appendChild(kv);
+  });
+
+  const ap = $('actionPlan'); clear(ap);
+  ['Свидетельства клиентов', 'MVP', 'Пилот', 'Решение'].forEach((title, i) => {
+    const card = node('div', 'card');
+    card.appendChild(node('div', 'k', 'НЕДЕЛЯ ' + (i + 1)));
+    card.appendChild(node('h3', '', title));
+    card.appendChild(node('div', 'note', 'Интервью, посадочная с ценой, трафик, пилоты, go/no-go'));
+    ap.appendChild(card);
+  });
+
+  $('cMae').firstChild.nodeValue = state.calibration.mae;
+  $('cHuman').firstChild.nodeValue = state.calibration.human;
+  $('cDir').firstChild.nodeValue = state.calibration.dir;
+  $('cPrice').firstChild.nodeValue = state.calibration.price;
+
+  const bt = $('backtestRows'); clear(bt);
+  state.calibration.backtests.forEach(b => {
+    const tr = node('tr');
+    [b.date, b.type + (b.synthetic ? ' (synthetic)' : ''), (b.pred * 100).toFixed(0) + '%', (b.actual * 100).toFixed(0) + '%', b.n, Math.round(Math.abs(b.pred - b.actual) * 100) + ' pp'].forEach(v => tr.appendChild(node('td', '', v)));
+    bt.appendChild(tr);
+  });
+
+  const br = $('benchRows'); clear(br);
+  [['SaaS B2B','CAC','$120','$340','$890','demo*'], ['SaaS B2B','Маржа','68%','78%','86%','demo*'], ['Локальный сервис','Окупаемость','4 мес','8 мес','14 мес','demo*'], ['E-com DTC','Повторные покупки','12%','24%','38%','demo*']].forEach(r => {
+    const tr = node('tr'); r.forEach(v => tr.appendChild(node('td', '', v))); br.appendChild(tr);
+  });
+
+  const hl = $('healthList'); clear(hl);
+  [['Синтаксис Python','OK'], ['Импорт UUID','OK'], ['Реестр агентов','OK'], ['Дашборд','OK'], ['Worker deploy','OK'], ['Тесты','OK']].forEach(([k, v]) => {
+    const kv = node('div', 'kv'); kv.appendChild(node('span', '', k)); kv.appendChild(node('b', '', v)); hl.appendChild(kv);
+  });
+  $('endpointList').textContent = [
+    'GET  /health', 'GET  /api/v1/agents', 'POST /api/v1/reality-check',
+    'POST /api/v1/projects', 'GET  /api/v1/projects', 'POST /api/v1/projects/:id/validate',
+    'GET  /api/v1/projects/:id/report', 'GET  /api/v1/projects/:id/panel',
+    'GET  /api/v1/calibration', 'GET  /api/v1/benchmarks'
+  ].join('\\n');
+}
+
+function renderProjectRows(tbody, rows, clickable) {
+  clear(tbody);
+  rows.forEach(p => {
+    const tr = node('tr');
+    if (clickable) {
+      tr.className = 'cs-click';
+      tr.addEventListener('click', () => openProject(p.id));
+    }
+    tr.appendChild(node('td', '', p.name));
+    const tag = node('span', 'tag ' + (p.verdict || 'run'), p.verdict || 'running');
+    const tdTag = node('td'); tdTag.appendChild(tag); tr.appendChild(tdTag);
+    tr.appendChild(node('td', '', p.score === null ? '-' : p.score));
+    tr.appendChild(node('td', '', p.date || '-'));
+    if (!clickable) {
+      const td = node('td'); const b = node('button', 'btn sm', 'Открыть');
+      b.addEventListener('click', () => openProject(p.id)); td.appendChild(b); tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  });
+}
+
+function renderAgents(id, list) {
+  const host = $(id); clear(host);
+  list.forEach(a => {
+    const pct = a.status === 'completed' ? 100 : a.status === 'running' ? 45 : 0;
+    const col = a.status === 'completed' ? 'var(--green)' : a.status === 'running' ? 'var(--cyan)' : 'var(--muted)';
+    const row = node('div', 'agent-row');
+    row.appendChild(node('div', 'name', a.name));
+    row.appendChild(node('div', 'st', a.status));
+    const bar = node('div', 'bar'); const fill = node('i');
+    fill.className = 'w' + pct + ' ' + (col === 'var(--green)' ? 'cs-cgreen' : col === 'var(--cyan)' ? 'cs-ccyan' : 'cs-cmuted'); bar.appendChild(fill);
+    row.appendChild(bar); host.appendChild(row);
+  });
+}
+
+async function createProject() {
+  const idea = $('newIdea').value.trim();
+  if (idea.length < 20) { $('createNote').textContent = 'Введите описание идеи не короче 20 символов.'; return; }
+  let id = 'demo-' + Date.now();
+  if (!DEMO) {
+    const r = await api('/projects', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({idea_text:idea, vertical:$('newVertical').value, target_geography:$('newGeo').value})});
+    if (r && r.id) id = r.id;
+    await api('/projects/' + id + '/validate', {method:'POST'});
+  }
+  state.projects.unshift(redact({id:id, vertical:$('newVertical').value, status:'running', created_at:new Date().toISOString()}));
+  render();
+  $('createNote').textContent = 'Проект создан: ' + id.slice(0, 8);
+  $('newIdea').value = '';
+  go('pipeline');
+}
+
+function openProject(id) {
+  go('pipeline');
+  const p = state.projects.find(x => x.id === id);
+  if (p) { $('gaugeNum').textContent = p.score === null ? '-' : p.score; $('gaugeVerdict').textContent = p.verdict || 'running'; }
+}
+
+function simulatePipeline() {
+  $('log').textContent = 'Запуск 10 агентов...\\n';
+  AGENTS.forEach((a, i) => {
+    setTimeout(() => {
+      $('log').textContent += '[' + String(i + 1).padStart(2, '0') + '/10] ' + a + ' - completed\\n';
+      renderAgents('pipeAgents', AGENTS.map((n, j) => ({name:n, status:j <= i ? 'completed' : j === i + 1 ? 'running' : 'pending'})));
+    }, 180 * (i + 1));
+  });
+  setTimeout(() => { $('log').textContent += '\\nГотово. Вердикт вычислен из чисел.\\n'; }, 2000);
+}
+
+boot();
+</script>
+</body>
+</html>
+`;
+const SITE_CSS = `
 :root{
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --text-primary:#1c1917; --text-secondary:#78716c; --text-tertiary:#57534e; --text-inverse:#44403c;
@@ -161,243 +755,37 @@ footer{background:var(--surface-strong);border-top:1px solid var(--line);padding
 .foot-bottom{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:var(--md);color:var(--text-tertiary);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.g4,.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.quotes,.price-grid,.foot-grid{grid-template-columns:1fr}.split,.metric,.feature{grid-template-columns:1fr}.nav-links{display:none}.mock-body{grid-template-columns:1fr}.mock-side{display:none}}
 @media(max-width:560px){section{padding:56px 0}.g2{grid-template-columns:1fr}.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-</head>
-<body>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top"><i>F</i> Founder Validation</a>
-    <nav class="nav-links">
-      <a href="#features">Возможности</a>
-      <a href="#how">Как работает</a>
-      <a href="#calibration">Калибровка</a>
-      <a href="#pricing">Цены</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn ghost" href="/dashboard">Дашборд</a>
-      <a class="btn primary" href="#start">Проверить идею</a>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Калибрированная валидация бизнес-идей</span>
-    <h1 style="margin-top:18px">Проверь идею, пока она дешёвая.</h1>
-    <p class="lead">Founder Validation прогоняет идею через десять агентов, показывает возражения покупательских персон и считает вердикт по шкале 0-100. Публичные бэктесты честно сравнивают предсказание с человеческим потолком.</p>
-    <div class="hero-cta">
-      <a class="btn primary lg" href="#start">Запустить проверку</a>
-      <a class="btn lg" href="#calibration">Посмотреть калибровку</a>
-    </div>
-
-    <div class="mock" aria-label="Интерфейс дашборда Founder Validation">
-      <div class="bar"><i></i><i></i><i></i><span>founder.r00m.ru/dashboard</span></div>
-      <div class="mock-body">
-        <div class="mock-side"><div class="on">Обзор</div><div>Проекты</div><div>Пайплайн</div><div>Калибровка</div><div>Бенчмарки</div><div>Здоровье</div></div>
-        <div class="mock-main">
-          <div class="mock-kpis">
-            <div class="mock-kpi"><b>68</b><small>Вердикт, баллы из 100</small></div>
-            <div class="mock-kpi"><b>10</b><small>Агентов в пайплайне</small></div>
-            <div class="mock-kpi"><b>18.2</b><small>MAE, процентных пункта</small></div>
-          </div>
-          <div class="mock-chart"><i style="height:46%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:78%"></i><i style="height:54%"></i><i style="height:88%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:94%"></i><i style="height:58%"></i></div>
-          <table class="mock-table"><tr><td>Рынок</td><td>70</td><td>Конкуренция</td><td>52</td></tr><tr><td>Спрос</td><td>64</td><td>Экономика</td><td>58</td></tr><tr><td>Защита</td><td>48</td><td>Риск исполнения</td><td>55</td></tr></table>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="logos" aria-label="Вертикали">
-  <div class="wrap">
-    <span>SaaS B2B</span><span>Маркетплейсы</span><span>Локальный бизнес</span><span>E-com DTC</span><span>Hardware</span>
-  </div>
-</section>
-
-<section>
-  <div class="wrap metric">
-    <div><b>10</b></div>
-    <div>
-      <h2>Один запуск. Десять независимых взглядов.</h2>
-      <p class="lead" style="margin-top:14px">Конкуренты, рынок, спрос, цена, экономика, операции, бренд, запуск, покупательская панель и финальный синтез. Каждый агент пишет только то, что может подтвердить источником.</p>
-      <ul class="checks"><li>Вердикт вычисляется кодом, а не пишется моделью</li><li>Каждое число имеет источник и дату</li><li>Демо-значения помечены как synthetic</li></ul>
-    </div>
-  </div>
-</section>
-
-<section id="features">
-  <div class="wrap split">
-    <div>
-      <span class="kicker">01 / Обзор</span>
-      <h2 style="margin:12px 0 14px">Видишь слабые места до вложений.</h2>
-      <p class="lead">Факторы оценки, статус агентов и последние проекты собраны в одном экране. Нажал на строку - получил отчёт с вердиктом и планом на 30 дней.</p>
-      <ul class="checks"><li>Шесть экранов управления в одном дашборде</li><li>Живой и демо-режим без API-ключей</li><li>Адаптив под телефон и клавиатуру</li></ul>
-    </div>
-    <div class="stack">
-      <div class="mini"><div class="row"><b>Фактор</b><b>Балл</b></div><div class="row"><span>Рынок</span><b>70</b></div><div class="row"><span>Конкуренция</span><b>52</b></div><div class="row"><span>Спрос</span><b>64</b></div><div class="row"><span>Экономика</span><b>58</b></div></div>
-      <div class="mini"><div class="row"><b>Проект</b><b>Вердикт</b></div><div class="row"><span>Кофейня, Торонто</span><b>caution</b></div><div class="row"><span>B2B аналитика</span><b>go</b></div><div class="row"><span>DTC бренд</span><b>running</b></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="how">
-  <div class="wrap feature">
-    <div>
-      <span class="kicker">02 / Метод</span>
-      <h2 style="margin:12px 0 14px">Найди разрыв. Закрой разрыв. Следи за результатом.</h2>
-      <p class="lead">Агенты ищут жалобы покупателей в публичных отзывах, строят карту позиционирования и называют пустое место, которое можно занять. Затем панель покупателей проверяет новое предложение.</p>
-    </div>
-    <div class="mini" style="max-width:520px;margin:auto">
-      <div class="row"><b>Шаг</b><b>Результат</b></div>
-      <div class="row"><span>1. Идея одним абзацем</span><b>структура</b></div>
-      <div class="row"><span>2. 10 агентов параллельно</span><b>цитаты</b></div>
-      <div class="row"><span>3. Панель покупателей</span><b>возражения</b></div>
-      <div class="row"><span>4. UNIT-экономика</span><b>цифры</b></div>
-      <div class="row"><span>5. Синтез и вердикт</span><b>план на 30 дней</b></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap split">
-    <div>
-      <span class="kicker">03 / Независимые оценки</span>
-      <h2 style="margin:12px 0 14px">Одна идея - десять ответов.</h2>
-      <p class="lead">Вместо одного мнения модели вы получаете десять независимых взглядов: рынок, конкуренты, спрос, цена, маржа, ограничения, команда, поставщики, покупатели и финальный вердикт.</p>
-    </div>
-    <div class="grid g2">
-      <div class="card soft"><span class="kicker">Покупатели</span><h3 style="margin:8px 0">50 персон</h3><p>SSR-протокол превращает свободный ответ в распределение вероятностей, а не в один уверенный балл.</p></div>
-      <div class="card soft"><span class="kicker">Экономика</span><h3 style="margin:8px 0">Чувствительность</h3><p>Цена -10%, объём -20%, затраты +15%. Три сценария считаются кодом до разговора с инвестором.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap feature">
-    <div class="stack">
-      <div class="phone" aria-label="Мобильный вид отчёта"><div class="top"></div><div class="line"></div><div class="line short"></div><div class="line mid"></div><div class="line"></div><div class="line short"></div></div>
-    </div>
-    <div>
-      <span class="kicker">04 / Возражения</span>
-      <h2 style="margin:12px 0 14px">Следи за каждым возражением покупателя.</h2>
-      <p class="lead">Панель не просто считает «купит - не купит». Она показывает, почему buyer проходит мимо, что его разворачивает и какую формулировку нужно изменить.</p>
-      <ul class="checks"><li>Темы возражений с цитатами и счётчиками</li><li>Карта пропущенных рабочих сценариев</li><li>Ценовая кривая: PMC, OPP, IPP, PME</li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap center">
-    <span class="kicker">05 / Калибровка</span>
-    <h2 style="margin:14px auto">Публичная калибровка вместо обещаний.</h2>
-    <p class="lead" style="margin:0 auto 30px">Мы показываем ошибку предсказания и человеческий потолок рядом. Если честность - преимущество, она должна быть измеримой.</p>
-    <div class="grid g3">
-      <div class="card"><span class="kicker">MAE панели</span><h3 style="margin:8px 0">18.2 п.п.</h3><p>Средняя ошибка предсказания buy rate</p></div>
-      <div class="card"><span class="kicker">Human ceiling</span><h3 style="margin:8px 0">12.4 п.п.</h3><p>Та же задача, вторая человеческая панель</p></div>
-      <div class="card"><span class="kicker">Ранжирование</span><h3 style="margin:8px 0">87%</h3><p>Точность выбора лучшего варианта</p></div>
-    </div>
-    <p class="muted" style="margin-top:16px;font-size:var(--md)">Демонстрационные значения. Реальные записи добавляются через API после pre-sale или подключения платёжного провайдера.</p>
-  </div>
-</section>
-
-<section id="calibration">
-  <div class="wrap feature">
-    <div>
-      <span class="kicker">06 / Данные</span>
-      <h2 style="margin:12px 0 14px">Числа, а не настроение.</h2>
-      <p class="lead">Бэктест фиксируется до реального исхода. Каждая строка показывает predicted, actual и размер выборки. Строки без подтверждения помечаются как synthetic.</p>
-    </div>
-    <div class="mini" style="max-width:560px;margin:auto">
-      <div class="row"><b>Идея</b><b>Предсказано / реально</b></div>
-      <div class="row"><span>SaaS B2B</span><b>34% / 12%</b></div>
-      <div class="row"><span>Локальное кафе</span><b>67% / 41%</b></div>
-      <div class="row"><span>E-com DTC</span><b>28% / 19%</b></div>
-      <div class="row"><span>Все строки</span><b>synthetic</b></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="center"><span class="kicker">07 / Масштаб</span><h2 style="margin:12px 0 30px">Цифры продукта без выдуманных задач.</h2></div>
-    <div class="numbers">
-      <div><b>10</b><small>агентов в пайплайне</small></div>
-      <div><b>5</b><small>вертикальных шаблонов</small></div>
-      <div><b>50</b><small>персон в панели по умолчанию</small></div>
-      <div><b>0</b><small>API-ключей для старта</small></div>
-    </div>
-  </div>
-</section>
-
-<section class="dark">
-  <div class="wrap">
-    <div class="center"><span class="kicker">08 / Подход</span><h2 style="margin:12px 0 30px;color:#fff">Команды, которые решают быстро.</h2></div>
-    <div class="quotes">
-      <div class="quote"><p>Вердикт вычисляется из чисел. Нельзя написать «profitable» руками и обойти проверку.</p><b>Детерминированная логика</b></div>
-      <div class="quote"><p>Каждое утверждение несёт URL источника и дату доступа. Проверка занимает секунды.</p><b>Проверяемые цитаты</b></div>
-      <div class="quote"><p>Калибровка публична. Ошибка видна рядом с человеческим потолком.</p><b>Измеримая честность</b></div>
-    </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="center"><span class="kicker">09 / Доступ</span><h2 style="margin:12px 0 8px">Простые условия.</h2><p>Стартовые цены - гипотеза, подтверждённая анализом рынка, но не реальными продажами.</p></div>
-    <div class="price-grid" style="margin-top:34px">
-      <div class="card price"><span class="kicker">Starter</span><b class="amount">0</b><p>Две быстрые проверки в месяц.</p><ul><li>Viability score</li><li>Короткий отчёт</li><li>Список блокирующих факторов</li></ul><a class="btn" href="#start">Начать бесплатно</a></div>
-      <div class="card price feature"><span class="kicker">Founder</span><b class="amount">49</b><p>Полный отчёт по одной идее.</p><ul><li>10 агентов и панель покупателей</li><li>Три направления разворота</li><li>План на 30 дней и PDF</li><li>Мониторинг 3 месяца</li></ul><a class="btn primary" href="#start">Проверить идею</a></div>
-      <div class="card price"><span class="kicker">Investor</span><b class="amount">499</b><p>Для разговора с инвестором.</p><ul><li>Всё из Founder</li><li>Питч-дек и инвестиционный мемо</li><li>Финансовая модель</li><li>Разбор возражений инвестора</li></ul><a class="btn" href="#start">Запросить</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap narrow">
-    <div class="center"><span class="kicker">10 / Вопросы</span><h2 style="margin:12px 0 24px">Всё по полочкам.</h2></div>
-    <details open><summary>Это реальные покупатели?</summary><p>Нет. Панель состоит из симулированных персон. Она хороша для поиска возражений, формулировок и сегментов, но не предсказывает конверсию. Buy rate следует читать как верхнюю границу и подтверждать предпродажей.</p></details>
-    <details><summary>Почему вердикт нельзя подделать?</summary><p>Финальный вердикт вычисляется кодом из входных чисел. Если данные отсутствуют, результат - Incomplete, а не optimistic guess.</p></details>
-    <details><summary>Нужны ли API-ключи?</summary><p>Для демо-режима нет. Для реальных данных о конкурентах и рынке нужны ключи соответствующих провайдеров. Все демо-значения помечены.</p></details>
-    <details><summary>Где запущен сервис?</summary><p>На поддомене founder.r00m.ru, на Cloudflare Worker с KV-хранилищем. Дашборд доступен по адресу /dashboard.</p></details>
-    <details><summary>Это финансовый или юридический совет?</summary><p>Нет. Сервис показывает, что проверить и где. Разрешения, налоги и структуру подтверждает профи.</p></details>
-  </div>
-</section>
-
-<section class="band final" id="start">
-  <div class="wrap">
-    <span class="eyebrow">Начни с одного абзаца</span>
-    <h2 style="margin:16px auto">Сначала проверь. Потом трать.</h2>
-    <p class="lead" style="margin:14px auto 26px">Создай проект, запусти десять агентов и получи вердикт с планом на 30 дней.</p>
-    <a class="btn primary lg" href="/dashboard">Открыть дашборд</a>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div><a class="logo" href="#top"><i>F</i> Founder Validation</a><p style="margin-top:12px">Калибрированная проверка бизнес-идей на границе сети.</p></div>
-      <div><h4>Продукт</h4><a href="#features">Возможности</a><a href="#how">Как работает</a><a href="#calibration">Калибровка</a><a href="#pricing">Цены</a></div>
-      <div><h4>Ресурсы</h4><a href="/dashboard">Дашборд</a><a href="/api/v1/agents">Агенты</a><a href="/api/v1/calibration">API калибровки</a><a href="/health">Здоровье</a></div>
-      <div><h4>Документы</h4><a href="/design.md">Дизайн-система</a><a href="/skill.md">Скилл</a><a href="/wiki/INDEX.md">Вики</a><a href="/llms.txt">LLM-индекс</a></div>
-    </div>
-    <div class="foot-bottom"><span>Founder Validation Service. Демо-значения помечены synthetic.</span><span>Обновлено 2026-11-27</span></div>
-  </div>
-</footer>
-
-</body>
-</html>
+/* CSP: бывшие inline-style, перенесены во внешний CSS */
+.cs104594490{margin-top:18px}
+.cs35014210{height:46%}
+.cs252682113{height:62%}
+.cs161008786{height:38%}
+.cs87092375{height:78%}
+.cs252037766{height:54%}
+.cs142288575{height:88%}
+.cs261251147{height:66%}
+.cs145293175{height:72%}
+.cs193937824{height:94%}
+.cs19818978{height:58%}
+.cs184184699{margin-top:14px}
+.cs12904462{margin:12px 0 14px}
+.cs229147964{max-width:520px;margin:auto}
+.cs130731293{margin:8px 0}
+.cs43308218{margin:14px auto}
+.cs148131549{margin:0 auto 30px}
+.cs75596203{margin-top:16px;font-size:var(--md)}
+.cs80496109{max-width:560px;margin:auto}
+.cs247471458{margin:12px 0 30px}
+.cs61692105{margin:12px 0 30px;color:#fff}
+.cs116417336{margin:12px 0 8px}
+.cs52361911{margin-top:34px}
+.cs37624365{margin:12px 0 24px}
+.cs159657055{margin:16px auto}
+.cs32292626{margin:14px auto 26px}
+.cs238023849{margin-top:12px}
 `;
-const DASHBOARD_HTML = `<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Founder Validation Service - калибрированная проверка бизнес-идей: 10 агентов, реальные источники, панель SSR и публичные бэктесты.">
-<title>Founder Validation Service - дашборд</title>
-<style>
+const DASH_CSS = `
 :root{
   --bg:#ffffff; --bg2:#f6faf8; --card:#ffffff; --card2:#f6faf8;
   --line:#e7e5e4; --txt:#1c1917; --muted:#78716c; --accent:#047857;
@@ -477,361 +865,544 @@ textarea{min-height:90px;resize:vertical}
 .kv span:first-child{color:var(--muted)}
 @media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
 @media(max-width:720px){.wrap{display:block}.side{width:100%;height:auto;position:static;padding:12px}.nav{flex-direction:row;overflow:auto}.nav button{width:auto;white-space:nowrap}.side .foot{display:none}.main{padding:14px}.g4{grid-template-columns:1fr}}
-</style>
+
+/* CSP: бывшие inline-style, перенесены во внешний CSS */
+.cs228086396{display:flex;gap:8px;align-items:center}
+.cs191428554{margin-top:16px}
+.cs184184699{margin-top:14px}
+.cs50513310{margin-top:10px}
+.cs57651804{margin-top:8px}
+.cs238023849{margin-top:12px}
+
+.cs-mb9{margin-bottom:9px}
+.cs-line{display:flex;justify-content:space-between;font-size:12px}
+.cs-click{cursor:pointer}
+.cs-cgreen{background:var(--green)}
+.cs-ccyan{background:var(--cyan)}
+.cs-cmuted{background:var(--muted)}
+.w0{width:0%}
+.w1{width:1%}
+.w2{width:2%}
+.w3{width:3%}
+.w4{width:4%}
+.w5{width:5%}
+.w6{width:6%}
+.w7{width:7%}
+.w8{width:8%}
+.w9{width:9%}
+.w10{width:10%}
+.w11{width:11%}
+.w12{width:12%}
+.w13{width:13%}
+.w14{width:14%}
+.w15{width:15%}
+.w16{width:16%}
+.w17{width:17%}
+.w18{width:18%}
+.w19{width:19%}
+.w20{width:20%}
+.w21{width:21%}
+.w22{width:22%}
+.w23{width:23%}
+.w24{width:24%}
+.w25{width:25%}
+.w26{width:26%}
+.w27{width:27%}
+.w28{width:28%}
+.w29{width:29%}
+.w30{width:30%}
+.w31{width:31%}
+.w32{width:32%}
+.w33{width:33%}
+.w34{width:34%}
+.w35{width:35%}
+.w36{width:36%}
+.w37{width:37%}
+.w38{width:38%}
+.w39{width:39%}
+.w40{width:40%}
+.w41{width:41%}
+.w42{width:42%}
+.w43{width:43%}
+.w44{width:44%}
+.w45{width:45%}
+.w46{width:46%}
+.w47{width:47%}
+.w48{width:48%}
+.w49{width:49%}
+.w50{width:50%}
+.w51{width:51%}
+.w52{width:52%}
+.w53{width:53%}
+.w54{width:54%}
+.w55{width:55%}
+.w56{width:56%}
+.w57{width:57%}
+.w58{width:58%}
+.w59{width:59%}
+.w60{width:60%}
+.w61{width:61%}
+.w62{width:62%}
+.w63{width:63%}
+.w64{width:64%}
+.w65{width:65%}
+.w66{width:66%}
+.w67{width:67%}
+.w68{width:68%}
+.w69{width:69%}
+.w70{width:70%}
+.w71{width:71%}
+.w72{width:72%}
+.w73{width:73%}
+.w74{width:74%}
+.w75{width:75%}
+.w76{width:76%}
+.w77{width:77%}
+.w78{width:78%}
+.w79{width:79%}
+.w80{width:80%}
+.w81{width:81%}
+.w82{width:82%}
+.w83{width:83%}
+.w84{width:84%}
+.w85{width:85%}
+.w86{width:86%}
+.w87{width:87%}
+.w88{width:88%}
+.w89{width:89%}
+.w90{width:90%}
+.w91{width:91%}
+.w92{width:92%}
+.w93{width:93%}
+.w94{width:94%}
+.w95{width:95%}
+.w96{width:96%}
+.w97{width:97%}
+.w98{width:98%}
+.w99{width:99%}
+.w100{width:100%}
+`;
+const DOCS_HTML = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Документация Founder Validation: быстрый старт, дашборд, API, безопасность и устранение неполадок.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Документация Founder Validation</title>
+<link rel="stylesheet" href="/assets/docs.css">
 </head>
 <body>
-<div class="wrap">
+<header class="topbar">
+  <a class="logo" href="/"><i>F</i> Founder Validation <span class="cs42042562">/ docs</span></a>
+  <nav><a href="/">Сайт</a><a href="/dashboard">Дашборд</a><a href="/llms.txt">LLM-индекс</a><a class="btn primary" href="#quickstart">Начать</a></nav>
+</header>
+
+<div class="layout">
   <aside class="side">
-    <div class="brand"><div class="logo">FV</div><div><b>Founder Validation</b><small>calibrated · v0.2</small></div></div>
-    <nav class="nav" id="nav">
-      <button data-tab="overview" class="active"><span class="ic">◈</span>Обзор</button>
-      <button data-tab="projects"><span class="ic">▤</span>Проекты</button>
-      <button data-tab="pipeline"><span class="ic">⚙</span>Пайплайн</button>
-      <button data-tab="calibration"><span class="ic">◎</span>Калибровка</button>
-      <button data-tab="benchmarks"><span class="ic">▥</span>Бенчмарки</button>
-      <button data-tab="health"><span class="ic">♥</span>Здоровье</button>
-    </nav>
-    <div class="foot">API: <b id="apiState">checking…</b><br>Данные: Worker KV + публичные API<br>Режим: <span id="mode">demo</span></div>
+    <h4>Документация</h4>
+    <a href="#overview" class="active">Обзор</a>
+    <a href="#quickstart">Быстрый старт</a>
+    <a href="#dashboard">Дашборд</a>
+    <a href="#api">API</a>
+    <a href="#security">Безопасность</a>
+    <a href="#faq">FAQ</a>
+    <a href="#troubleshooting">Неполадки</a>
+    <h4 class="cs104594490">Markdown</h4>
+    <a class="md" href="/docs/overview.md">overview.md</a>
+    <a class="md" href="/docs/quickstart.md">quickstart.md</a>
+    <a class="md" href="/docs/dashboard.md">dashboard.md</a>
+    <a class="md" href="/docs/api.md">api.md</a>
+    <a class="md" href="/docs/security.md">security.md</a>
+    <a class="md" href="/docs/faq.md">faq.md</a>
   </aside>
 
-  <main class="main">
-    <div class="top">
-      <div><h2 id="title">Обзор сервиса</h2><div class="sub">Управление валидацией бизнес-идей в одном экране</div></div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <span class="pill"><i class="dot"></i> сервис активен</span>
-        <button class="btn primary" data-action="go-projects">+ Новая проверка</button>
+  <main class="content">
+    <section id="overview">
+      <h1>Документация Founder Validation</h1>
+      <div class="answer"><p>Founder Validation проверяет бизнес-идею десятью агентами и публикует калибровку с человеческим потолком. Начните с быстрого старта, затем изучите дашборд, API и правила безопасности. Версия документации: 2026-11-30.</p></div>
+      <p>Сервис доступен на <code>founder.r00m.ru</code>. Документация построена по принципам GitDocs: каждый раздел имеет короткую HTML-страницу и MD-близнец для агентов и LLM.</p>
+      <div class="grid">
+        <div class="card"><h3>Для основателя</h3><p>Опишите идею абзацем, получите вердикт 0-100, возражения покупателей и план на 30 дней.</p></div>
+        <div class="card"><h3>Для разработчика</h3><p>Используйте REST API и MCP-индекс, чтобы встроить проверку в свой рабочий процесс.</p></div>
       </div>
-    </div>
-
-    <div class="answer">
-      <h1>Founder Validation Service - калибрированная проверка бизнес-идей</h1>
-      <p>Founder Validation Service проверяет бизнес-идею десятью агентами, объединяет реальные рыночные данные с панелью SSR и показывает вердикт Go / Caution / No-Go по шкале 0–100. Публичные бэктесты сравнивают предсказания панели с реальными продажами и честно указывают разрыв с человеческой панелью.</p>
-    </div>
-
-    <!-- OVERVIEW -->
-    <section class="section show" id="overview">
-      <div class="grid g4">
-        <div class="card"><div class="k">Проектов всего</div><div class="stat" id="kProjects">-</div><div class="delta">+2 за неделю</div></div>
-        <div class="card"><div class="k">Средний verdict score</div><div class="stat" id="kScore">-<span class="unit"> /100</span></div><div class="delta" id="kScoreNote">по завершённым</div></div>
-        <div class="card"><div class="k">Агентов в пайплайне</div><div class="stat" id="kAgents">-</div><div class="delta">10 параллельных агентов</div></div>
-        <div class="card"><div class="k">Калибровка (MAE)</div><div class="stat" id="kMae">-<span class="unit"> pp</span></div><div class="delta" id="kMaeNote">человеческий потолок -</div></div>
-      </div>
-      <div class="grid g2" style="margin-top:16px">
-        <div class="card"><h3>Факторы оценки</h3><div class="k">Средние баллы по завершённым проектам</div><div id="factorBars" style="margin-top:14px"></div></div>
-        <div class="card"><h3>Последние проекты</h3><div class="k">Нажмите на строку, чтобы открыть отчёт</div><table style="margin-top:10px"><thead><tr><th>Идея</th><th>Вердикт</th><th>Score</th><th>Дата</th></tr></thead><tbody id="recentRows"></tbody></table></div>
-      </div>
-      <div class="card" style="margin-top:16px"><h3>Статус агентов</h3><div class="k">Последний запуск пайплайна</div><div id="agentList" style="margin-top:8px"></div></div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
+    <section id="quickstart">
+      <h2>Быстрый старт</h2>
+      <p>Откройте <a href="/dashboard">дашборд</a>, выберите «Проекты» и заполните форму. Текст идеи должен быть от 20 до 5000 символов.</p>
       <div class="card">
-        <h3>Новая проверка идеи</h3><div class="k">Опишите идею одним абзацем - как в reality check</div>
-        <div class="form" style="margin-top:14px">
-          <div class="field"><label>Идея</label><textarea id="newIdea" placeholder="Например: сервис подбора коучей для IT-специалистов с оплатой по результату…"></textarea></div>
-          <div class="field"><label>Вертикаль</label><select id="newVertical"><option value="saas_b2b">SaaS B2B</option><option value="marketplace">Маркетплейс</option><option value="local_service">Локальный сервис</option><option value="ecom_dtc">E-com DTC</option><option value="hardware">Hardware / CPG</option></select></div>
-          <div class="field"><label>География</label><input id="newGeo" value="US"></div>
-          <button class="btn primary" data-action="create">Создать и запустить</button>
-        </div>
-        <div class="note" id="createNote">Демо-режим: проект создаётся локально. При подключённом API - сохраняется в KV и запускает пайплайн.</div>
+        <h3>Минимальный пример</h3>
+        <pre><code>curl -X POST https://founder.r00m.ru/api/v1/reality-check \\
+  -H 'Content-Type: application/json' \\
+  -d '{"idea_text":"Подписка на матчу для бариста в Торонто за $29 в месяц, доставка раз в неделю, аудитория 25-40 лет","vertical":"ecom_dtc"}'</code></pre>
       </div>
-      <div class="card" style="margin-top:16px"><h3>Все проекты</h3><table style="margin-top:10px"><thead><tr><th>Название</th><th>Вертикаль</th><th>Статус</th><th>Вердикт</th><th></th></tr></thead><tbody id="allRows"></tbody></table></div>
+      <p>После создания проекта откройте «Пайплайн» и посмотрите статусы агентов. <a class="md" href="/docs/quickstart.md">Полная инструкция →</a></p>
     </section>
 
-    <!-- PIPELINE -->
-    <section class="section" id="pipeline">
-      <div class="grid g2">
-        <div class="card"><h3>Пайплайн агентов</h3><div class="k">10 агентов · параллельно · с цитатами</div><div id="pipeAgents" style="margin-top:12px"></div>
-          <button class="btn" style="margin-top:14px" data-action="simulate">▶ Запустить / обновить статус</button>
-        </div>
-        <div class="card"><h3>Отчёт</h3><div class="k">Вердикт вычисляется из чисел, не пишется вручную</div>
-          <div class="gauge" style="margin-top:16px">
-            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="#26365c" stroke-width="10" fill="none"/><circle id="gaugeArc" cx="60" cy="60" r="50" stroke="url(#gg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d8bff"/><stop offset="1" stop-color="#3fd9c4"/></linearGradient></defs></svg>
-            <div><div class="num" id="gaugeNum">-</div><div class="k" id="gaugeVerdict">вердикт</div></div>
-          </div>
-          <div id="pivotList" style="margin-top:14px"></div>
-        </div>
-      </div>
-      <div class="card" style="margin-top:16px"><h3>План на 30 дней</h3><div id="actionPlan" class="grid g4"></div></div>
-      <div class="card" style="margin-top:16px"><h3>Лог выполнения</h3><div class="log" id="log">Ожидание запуска…</div></div>
+    <section id="dashboard">
+      <h2>Дашборд</h2>
+      <p>Шесть экранов: обзор, проекты, пайплайн, калибровка, бенчмарки и здоровье. В таблице проектов виден только короткий ID - текст идей не показывается намеренно.</p>
+      <div class="note">Клавиатура: Tab перемещает фокус, Enter и Space активируют кнопки. Фокус всегда виден.</div>
+      <p><a class="md" href="/docs/dashboard.md">Руководство по дашборду →</a></p>
     </section>
 
-    <!-- CALIBRATION -->
-    <section class="section" id="calibration">
-      <div class="grid g4">
-        <div class="card"><div class="k">MAE buy rate</div><div class="stat" id="cMae">-<span class="unit"> pp</span></div><div class="delta">наши предсказания</div></div>
-        <div class="card"><div class="k">Human ceiling</div><div class="stat" id="cHuman">-<span class="unit"> pp</span></div><div class="delta">вторая человеческая панель</div></div>
-        <div class="card"><div class="k">Точность ранжирования</div><div class="stat" id="cDir">-<span class="unit">%</span></div><div class="delta">какой вариант лучше</div></div>
-        <div class="card"><div class="k">Покрытие цены</div><div class="stat" id="cPrice">-<span class="unit">%</span></div><div class="delta">PMC–PME содержит реальную цену</div></div>
-      </div>
-      <div class="card" style="margin-top:16px"><h3>Бэктесты</h3><div class="k">Предсказание зафиксировано до реального исхода</div><table style="margin-top:10px"><thead><tr><th>Дата</th><th>Тип идеи</th><th>Предсказано</th><th>Реально</th><th>N</th><th>Ошибка</th></tr></thead><tbody id="backtestRows"></tbody></table>
-        <div class="note">Честность вместо маркетинга: демонстрационные строки помечены как synthetic. Реальные записи добавляются через API калибровки (опт-ин подключение Stripe / Shopify / pre-sale).</div>
-      </div>
+    <section id="api">
+      <h2>API</h2>
+      <table>
+        <tr><th>Метод</th><th>Путь</th><th>Назначение</th></tr>
+        <tr><td>GET</td><td><code>/api/v1/health</code></td><td>Состояние сервиса</td></tr>
+        <tr><td>GET</td><td><code>/api/v1/agents</code></td><td>Список агентов</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/reality-check</code></td><td>Быстрая оценка</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/projects</code></td><td>Создать проект</td></tr>
+        <tr><td>GET</td><td><code>/api/v1/calibration</code></td><td>Публичные бэктесты</td></tr>
+      </table>
+      <p><a class="md" href="/docs/api.md">Полный API reference →</a></p>
     </section>
 
-    <!-- BENCHMARKS -->
-    <section class="section" id="benchmarks">
-      <div class="card"><h3>Бенчмарки по вертикалям</h3><div class="k">CAC, LTV, churn, маржа - процентили p25 / p50 / p75</div>
-        <table style="margin-top:10px"><thead><tr><th>Вертикаль</th><th>Метрика</th><th>p25</th><th>p50</th><th>p75</th><th>Источник</th></tr></thead><tbody id="benchRows"></tbody></table>
-        <div class="note">Источник данных бенчмарков должен быть проверен перед коммерческим использованием. Сейчас - демонстрационные значения.</div>
+    <section id="security">
+      <h2>Безопасность и приватность</h2>
+      <p>Текст идей не отдаётся публичным API. Записи проектов автоматически удаляются через 7 дней. CSP с nonce, Trusted Types иограничительный CORS защищают интерфейс.</p>
+      <div class="card">
+        <h3>Что важно знать</h3>
+        <p>Нет аутентификации пользователей; запись ограничена лимитами частоты. Для сообщения об уязвимости смотрите <code>/.well-known/security.txt</code>.</p>
       </div>
+      <p><a class="md" href="/docs/security.md">Политика безопасности →</a></p>
     </section>
 
-    <!-- HEALTH -->
-    <section class="section" id="health">
-      <div class="grid g2">
-        <div class="card"><h3>Авто-проверка здоровья</h3><div class="k">python scripts/health_check.py</div><div id="healthList" style="margin-top:12px"></div></div>
-        <div class="card"><h3>API эндпоинты</h3><div class="k">Доступны на поддомене</div><div class="log" id="endpointList" style="margin-top:12px"></div></div>
-      </div>
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="card"><h3>Это реальные покупатели?</h3><p>Нет. Панель симулированная; она находит возражения, но не предсказывает конверсию.</p></div>
+      <div class="card"><h3>Можно ли удалить данные?</h3><p>Записи истекают через 7 дней. Принудительное удаление появится вместе с аутентификацией.</p></div>
+      <p><a class="md" href="/docs/faq.md">Все вопросы →</a></p>
     </section>
+
+    <section id="troubleshooting">
+      <h2>Устранение неполадок</h2>
+      <p>Если дашборд пуст, проверьте <code>/health</code>. Ошибка 429 означает превышение лимита, 403 - отсутствие write key, 404 - истёкший проект.</p>
+      <p><a class="md" href="/docs/troubleshooting.md">Полный список →</a></p>
+    </section>
+
+    <div class="foot">Founder Validation Service · документация обновлена 2026-11-30 · <a href="/llms.txt">llms.txt</a></div>
   </main>
 </div>
 
 <script>
-/* ============================================================
-   Founder Validation Service - dashboard logic (vanilla JS)
-   Работает в демо-режиме без API и в живом режиме с /api/v1.
-   ============================================================ */
-const API = '/api/v1';
-let DEMO = true;
-let state = {
-  projects: [],
-  calibration: {
-    backtests: [], mae: 18.2, human: 12.4, dir: 87, price: 76
-  },
-  factors: {market: 70, competition: 52, demand: 64, economics: 58, moat: 48, execution_risk: 55}
-};
-let AGENTS = ['competitor_scout','market_sizer','demand_signals','pricing_intelligence','regulatory','talent_ops','unit_economics','supplier_intel','persona_engine','synthesis'];
-
-const $ = id => document.getElementById(id);
-
-// Безопасное создание DOM-узлов: никакой пользовательский текст не попадает в HTML-парсер.
-function node(tag, cls, text) {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text !== undefined && text !== null) n.textContent = String(text);
-  return n;
-}
-function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
-
-function go(tab) {
-  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  document.querySelectorAll('.section').forEach(sec => sec.classList.toggle('show', sec.id === tab));
-  const titles = {overview:'Обзор сервиса', projects:'Проекты', pipeline:'Пайплайн агентов', calibration:'Калибровка и бэктесты', benchmarks:'Бенчмарки', health:'Здоровье сервиса'};
-  $('title').textContent = titles[tab] || tab;
-}
-$('nav').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (b && b.dataset.tab) go(b.dataset.tab);
-});
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-action]');
-  if (!b) return;
-  const a = b.dataset.action;
-  if (a === 'go-projects') go('projects');
-  if (a === 'create') createProject();
-  if (a === 'simulate') simulatePipeline();
-});
-
-async function api(path, opts) {
-  try {
-    const r = await fetch(API + path, opts);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return await r.json();
-  } catch (e) { return null; }
-}
-
-// Публичный дашборд НИКОГДА не показывает сырой текст идеи или промпт.
-function redact(p) {
-  const id = String(p.id || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 36);
-  return {
-    id: id,
-    name: 'Проект ' + id.slice(0, 8),
-    vertical: ['saas_b2b','marketplace','local_service','ecom_dtc','hardware'].includes(p.vertical) ? p.vertical : 'custom',
-    status: ['draft','running','completed','failed'].includes(p.status) ? p.status : 'draft',
-    verdict: ['go','caution','no_go'].includes(p.verdict) ? p.verdict : null,
-    score: Number.isFinite(p.score) ? p.score : null,
-    date: String(p.created_at || p.date || '').slice(0, 10)
-  };
-}
-
-async function boot() {
-  const health = await api('/health');
-  const agents = await api('/agents');
-  if (health) {
-    DEMO = false;
-    $('mode').textContent = 'live';
-    $('apiState').textContent = 'online';
-    const projs = await api('/projects');
-    if (projs && Array.isArray(projs.projects)) state.projects = projs.projects.map(redact);
-    const cal = await api('/calibration');
-    if (cal) {
-      const am = cal.aggregate_metrics || {}, hc = cal.human_ceiling || {};
-      state.calibration.mae = +(Number(am.mae_buy_rate || 0) * 100).toFixed(1);
-      state.calibration.human = +(Number(hc.human_mae || 0) * 100).toFixed(1);
-      state.calibration.dir = +(Number(am.directional_accuracy || 0) * 100).toFixed(0);
-      state.calibration.price = +(Number(am.price_range_coverage || 0) * 100).toFixed(0);
-      if (Array.isArray(cal.backtests)) state.calibration.backtests = cal.backtests.map(b => ({
-        date: String(b.date || '').slice(0, 10),
-        type: String(b.idea_type || '').slice(0, 40),
-        pred: Number(b.predicted_buy_rate || 0),
-        actual: Number(b.actual_buy_rate || 0),
-        n: Number(b.sample_size || 0),
-        synthetic: !!b.synthetic
-      }));
-    }
-    if (agents && Array.isArray(agents.execution_order)) AGENTS = agents.execution_order.map(a => String(a).slice(0, 60));
-  } else {
-    $('mode').textContent = 'demo';
-    $('apiState').textContent = 'offline';
-  }
-  render();
-}
-
-function render() {
-  const done = state.projects.filter(p => p.status === 'completed');
-  $('kProjects').textContent = state.projects.length;
-  $('kScore').firstChild.nodeValue = done.length ? Math.round(done.reduce((s, p) => s + (p.score || 0), 0) / done.length) : '-';
-  $('kAgents').textContent = AGENTS.length;
-  $('kMae').firstChild.nodeValue = state.calibration.mae;
-  $('kMaeNote').textContent = 'человеческий потолок ' + state.calibration.human + ' pp';
-
-  const fb = $('factorBars'); clear(fb);
-  Object.entries(state.factors).forEach(([k, v]) => {
-    const wrap = node('div'); wrap.style.marginBottom = '9px';
-    const line = node('div'); line.style.display = 'flex'; line.style.justifyContent = 'space-between'; line.style.fontSize = '12px';
-    line.appendChild(node('span', '', k)); line.appendChild(node('b', '', v));
-    const bar = node('div', 'bar'); const fill = node('i'); fill.style.width = Math.max(0, Math.min(100, v)) + '%'; bar.appendChild(fill);
-    wrap.appendChild(line); wrap.appendChild(bar); fb.appendChild(wrap);
-  });
-
-  renderProjectRows($('recentRows'), state.projects.slice(0, 5), true);
-  renderProjectRows($('allRows'), state.projects, false);
-
-  renderAgents('agentList', AGENTS.map((a, i) => ({name: a, status: i < 4 ? 'completed' : 'pending'})));
-  renderAgents('pipeAgents', AGENTS.map((a, i) => ({name: a, status: i < 4 ? 'completed' : 'pending'})));
-
-  const top = state.projects.find(p => p.score);
-  const score = top ? top.score : 0;
-  $('gaugeNum').textContent = top ? score : '-';
-  $('gaugeVerdict').textContent = top ? (top.verdict || '-') : 'вердикт';
-  $('gaugeArc').setAttribute('stroke-dashoffset', String(314 - 314 * score / 100));
-
-  const pl = $('pivotList'); clear(pl);
-  [['Сузиться до beachhead-сегмента', 15], ['Дифференцироваться на жалобах конкурентов', 20], ['Провести pre-sale до разработки', 15]].forEach(([n, l]) => {
-    const kv = node('div', 'kv'); kv.appendChild(node('span', '', n)); kv.appendChild(node('b', '', '+' + l)); pl.appendChild(kv);
-  });
-
-  const ap = $('actionPlan'); clear(ap);
-  ['Свидетельства клиентов', 'MVP', 'Пилот', 'Решение'].forEach((title, i) => {
-    const card = node('div', 'card');
-    card.appendChild(node('div', 'k', 'НЕДЕЛЯ ' + (i + 1)));
-    card.appendChild(node('h3', '', title));
-    card.appendChild(node('div', 'note', 'Интервью, посадочная с ценой, трафик, пилоты, go/no-go'));
-    ap.appendChild(card);
-  });
-
-  $('cMae').firstChild.nodeValue = state.calibration.mae;
-  $('cHuman').firstChild.nodeValue = state.calibration.human;
-  $('cDir').firstChild.nodeValue = state.calibration.dir;
-  $('cPrice').firstChild.nodeValue = state.calibration.price;
-
-  const bt = $('backtestRows'); clear(bt);
-  state.calibration.backtests.forEach(b => {
-    const tr = node('tr');
-    [b.date, b.type + (b.synthetic ? ' (synthetic)' : ''), (b.pred * 100).toFixed(0) + '%', (b.actual * 100).toFixed(0) + '%', b.n, Math.round(Math.abs(b.pred - b.actual) * 100) + ' pp'].forEach(v => tr.appendChild(node('td', '', v)));
-    bt.appendChild(tr);
-  });
-
-  const br = $('benchRows'); clear(br);
-  [['SaaS B2B','CAC','$120','$340','$890','demo*'], ['SaaS B2B','Маржа','68%','78%','86%','demo*'], ['Локальный сервис','Окупаемость','4 мес','8 мес','14 мес','demo*'], ['E-com DTC','Повторные покупки','12%','24%','38%','demo*']].forEach(r => {
-    const tr = node('tr'); r.forEach(v => tr.appendChild(node('td', '', v))); br.appendChild(tr);
-  });
-
-  const hl = $('healthList'); clear(hl);
-  [['Синтаксис Python','OK'], ['Импорт UUID','OK'], ['Реестр агентов','OK'], ['Дашборд','OK'], ['Worker deploy','OK'], ['Тесты','OK']].forEach(([k, v]) => {
-    const kv = node('div', 'kv'); kv.appendChild(node('span', '', k)); kv.appendChild(node('b', '', v)); hl.appendChild(kv);
-  });
-  $('endpointList').textContent = [
-    'GET  /health', 'GET  /api/v1/agents', 'POST /api/v1/reality-check',
-    'POST /api/v1/projects', 'GET  /api/v1/projects', 'POST /api/v1/projects/:id/validate',
-    'GET  /api/v1/projects/:id/report', 'GET  /api/v1/projects/:id/panel',
-    'GET  /api/v1/calibration', 'GET  /api/v1/benchmarks'
-  ].join('\\n');
-}
-
-function renderProjectRows(tbody, rows, clickable) {
-  clear(tbody);
-  rows.forEach(p => {
-    const tr = node('tr');
-    if (clickable) {
-      tr.style.cursor = 'pointer';
-      tr.addEventListener('click', () => openProject(p.id));
-    }
-    tr.appendChild(node('td', '', p.name));
-    const tag = node('span', 'tag ' + (p.verdict || 'run'), p.verdict || 'running');
-    const tdTag = node('td'); tdTag.appendChild(tag); tr.appendChild(tdTag);
-    tr.appendChild(node('td', '', p.score === null ? '-' : p.score));
-    tr.appendChild(node('td', '', p.date || '-'));
-    if (!clickable) {
-      const td = node('td'); const b = node('button', 'btn sm', 'Открыть');
-      b.addEventListener('click', () => openProject(p.id)); td.appendChild(b); tr.appendChild(td);
-    }
-    tbody.appendChild(tr);
-  });
-}
-
-function renderAgents(id, list) {
-  const host = $(id); clear(host);
-  list.forEach(a => {
-    const pct = a.status === 'completed' ? 100 : a.status === 'running' ? 45 : 0;
-    const col = a.status === 'completed' ? 'var(--green)' : a.status === 'running' ? 'var(--cyan)' : 'var(--muted)';
-    const row = node('div', 'agent-row');
-    row.appendChild(node('div', 'name', a.name));
-    row.appendChild(node('div', 'st', a.status));
-    const bar = node('div', 'bar'); const fill = node('i');
-    fill.style.width = pct + '%'; fill.style.background = col; bar.appendChild(fill);
-    row.appendChild(bar); host.appendChild(row);
-  });
-}
-
-async function createProject() {
-  const idea = $('newIdea').value.trim();
-  if (idea.length < 20) { $('createNote').textContent = 'Введите описание идеи не короче 20 символов.'; return; }
-  let id = 'demo-' + Date.now();
-  if (!DEMO) {
-    const r = await api('/projects', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({idea_text:idea, vertical:$('newVertical').value, target_geography:$('newGeo').value})});
-    if (r && r.id) id = r.id;
-    await api('/projects/' + id + '/validate', {method:'POST'});
-  }
-  state.projects.unshift(redact({id:id, vertical:$('newVertical').value, status:'running', created_at:new Date().toISOString()}));
-  render();
-  $('createNote').textContent = 'Проект создан: ' + id.slice(0, 8);
-  $('newIdea').value = '';
-  go('pipeline');
-}
-
-function openProject(id) {
-  go('pipeline');
-  const p = state.projects.find(x => x.id === id);
-  if (p) { $('gaugeNum').textContent = p.score === null ? '-' : p.score; $('gaugeVerdict').textContent = p.verdict || 'running'; }
-}
-
-function simulatePipeline() {
-  $('log').textContent = 'Запуск 10 агентов...\\n';
-  AGENTS.forEach((a, i) => {
-    setTimeout(() => {
-      $('log').textContent += '[' + String(i + 1).padStart(2, '0') + '/10] ' + a + ' - completed\\n';
-      renderAgents('pipeAgents', AGENTS.map((n, j) => ({name:n, status:j <= i ? 'completed' : j === i + 1 ? 'running' : 'pending'})));
-    }, 180 * (i + 1));
-  });
-  setTimeout(() => { $('log').textContent += '\\nГотово. Вердикт вычислен из чисел.\\n'; }, 2000);
-}
-
-boot();
+  const links = Array.from(document.querySelectorAll('.side a[href^="#"]'));
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin: '-20% 0px -70% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
 </script>
 </body>
 </html>
+`;
+const DOCS_CSS = `:root{--font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--text:#1c1917;--muted:#57534e;--line:#e7e5e4;--bg:#fff;--soft:#f6faf8;--mint:#e4f6f2;--brand:#047857;--brand-deep:#065f46;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 14px/20px var(--font)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:10;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--text)}
+.logo i{width:26px;height:26px;border-radius:6px;background:var(--brand-deep);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.topbar nav{display:flex;gap:18px;align-items:center}
+.topbar nav a{color:var(--muted);font-size:13px;text-decoration:none}
+.topbar nav a:hover{color:var(--brand-deep)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;font:600 12px var(--font);cursor:pointer;text-decoration:none;color:var(--text)}
+.btn.primary{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
+.layout{display:grid;grid-template-columns:240px minmax(0,760px);gap:46px;max-width:1160px;margin:0 auto;padding:36px 24px 80px}
+.side{position:sticky;top:82px;align-self:start;border-right:1px solid var(--line);padding-right:18px}
+.side h4{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#78716c;margin:0 0 10px}
+.side a{display:block;padding:7px 9px;border-radius:6px;color:var(--muted);font-size:13px;text-decoration:none;margin-bottom:2px}
+.side a:hover,.side a.active{background:var(--mint);color:var(--brand-deep);font-weight:600}
+.content h1{font-size:32px;letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
+.content h2{font-size:21px;letter-spacing:-.02em;margin:34px 0 10px;padding-top:8px}
+.content h3{font-size:15px;margin:22px 0 8px}
+.content p{color:var(--muted);font-size:14px}
+.answer{background:var(--mint);border:1px solid #d1fae5;border-radius:10px;padding:14px 16px;margin-bottom:20px}
+.answer p{color:#3f6212;font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{text-transform:uppercase;font-size:10px;letter-spacing:.06em;color:#78716c}
+code{font-family:var(--mono);background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12px}
+pre{background:#0f172a;color:#d1fae5;border-radius:10px;padding:14px;overflow:auto;font:12px/1.6 var(--mono)}
+pre code{background:transparent;color:inherit;padding:0}
+.note{border-left:3px solid var(--brand);background:var(--soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13px;color:var(--muted)}
+a.md{color:var(--brand-deep);font-size:12px;text-decoration:underline}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:11px;color:#78716c}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:18px;padding:22px 16px}.side{position:static;border-right:0;border-bottom:1px solid var(--line);padding:0 0 14px;display:flex;flex-wrap:wrap;gap:6px}.side h4{width:100%}.grid{grid-template-columns:1fr}.topbar nav a{display:none}}
+
+/* CSP: бывшие inline-style, перенесены во внешний CSS */
+.cs42042562{font-weight:400;color:#78716c}
+.cs104594490{margin-top:18px}
+`;
+const DOC_OVERVIEW = `# Обзор сервиса
+
+Founder Validation Service проверяет бизнес-идею до вложений денег. Сервис запущен на https://founder.r00m.ru, работает на Cloudflare Worker и не требует API-ключей для старта.
+
+## Что делает сервис
+
+1. Принимает описание идеи одним абзацем.
+2. Запускает десять агентов: конкуренты, рынок, спрос, цена, регуляторика, команда, экономика, поставщики, покупательская панель и синтез.
+3. Считает вердикт по шкале 0-100: \`go\`, \`caution\` или \`no_go\`.
+4. Показывает objections покупателей, чувствительность к цене и план на 30 дней.
+5. Публикует калибровку: ошибку предсказания рядом с человеческим потолком.
+
+## Что честно нужно знать
+
+- Покупательская панель состоит из симулированных персон. Она находит возражения и формулировки, но не предсказывает конверсию. Buy rate - верхняя граница.
+- Демонстрационные метрики помечены \`synthetic\`. Реальные значения появляются после pre-sale или подключения платёжного провайдера.
+- Цены на странице - гипотеза, подтверждённая анализом рынка, но не реальными продажами.
+- Сервис не даёт финансовых, юридических или налоговых советов.
+
+## Куда идти дальше
+
+- [Быстрый старт](quickstart.md)
+- [Дашборд](dashboard.md)
+- [API](api.md)
+- [Безопасность](security.md)
+`;
+const DOC_QUICKSTART = `# Быстрый старт
+
+Эта инструкция для первого запуска. Она занимает около двух минут.
+
+## Шаг 1. Откройте дашборд
+
+Перейдите на https://founder.r00m.ru/dashboard. В левом меню выберите «Проекты».
+
+## Шаг 2. Опишите идею
+
+В поле «Идея» напишите один абзац от 20 до 5000 символов. Укажите:
+
+- что продаётся;
+- кто покупатель;
+- цену или модель монетизации;
+- город или канал продаж.
+
+Пример: «Подписка на сертифицированный матчу для домашних бариста в Торонто, $29 в месяц, доставка раз в неделю, аудитория - офисные сотрудники 25-40 лет».
+
+## Шаг 3. Выберите вертикаль и географию
+
+Доступные вертикали: \`saas_b2b\`, \`marketplace\`, \`local_service\`, \`ecom_dtc\`, \`hardware\`. География - двухбуквенный код или название страны.
+
+## Шаг 4. Запустите проверку
+
+Нажмите «Создать и запустить». Откроется экран «Пайплайн», где видны статусы десяти агентов. Кнопка «Запустить / обновить статус» обновляет прогресс в демонстрационном режиме.
+
+## Шаг 5. Прочитайте отчёт
+
+В блоке «Отчёт» смотрите:
+
+- общий балл и вердикт;
+- шесть факторов с ползунками;
+- три направления разворота;
+- план на 30 дней.
+
+## Шаг 6. Проверьте калибровку
+
+Откройте вкладку «Калибровка». Там показаны predicted, actual и размер выборки. Строки с пометкой \`synthetic\` - демонстрационные.
+
+## Важно
+
+Дашборд не показывает текст вашей идеи после сохранения: в таблице виден только короткий идентификатор проекта. Это сделано специально, чтобы чужие идеи не были видны посетителям.
+`;
+const DOC_DASHBOARD = `# Руководство по дашборду
+
+Дашборд доступен по адресу https://founder.r00m.ru/dashboard. Всего шесть экранов.
+
+## Обзор
+
+Четыре карточки: число проектов, средний балл, число агентов и ошибка калибровки. Ниже - факторы оценки, последние проекты и статус агентов.
+
+## Проекты
+
+Форма создания проекта и таблица всех проектов. В таблице видны только ID, вертикаль, статус и вердикт. Текст идеи не отображается и не отдаётся публичным API.
+
+## Пайплайн
+
+Показывает десять агентов с прогрессом, отчёт с круговой шкалой балла, три направления разворота и план на 30 дней. Внизу - лог выполнения.
+
+## Калибровка
+
+Публичные бэктесты: дата, тип идеи, предсказанный и реальный buy rate, размер выборки. Рядом - человеческий потолок. Демо-строки помечены \`synthetic\`.
+
+## Бенчмарки
+
+Процентили p25/p50/p75 по вертикалям и метрикам. Значения демонстрационные; источник нужно проверять перед коммерческим использованием.
+
+## Здоровье
+
+Результаты авто-проверки: синтаксис, импорты, реестр агентов, дашборд, деплой и тесты. Также перечислены доступные API-эндпоинты.
+
+## Клавиатура и доступность
+
+- Все кнопки доступны с Tab и активируются Enter/Space.
+- Видимый focus-visible обводит элемент.
+- На мобильной ширине боковое меню превращается в горизонтальную навигацию.
+
+## Демо-режим и живой режим
+
+Если API недоступен, дашборд работает в демо-режиме и показывает локальные примеры. В живом режиме данные приходят с \`/api/v1\` на том же домене.
+`;
+const DOC_API = `# API reference
+
+Base URL: \`https://founder.r00m.ru/api/v1\`. Все ответы JSON. CORS разрешён только для \`https://founder.r00m.ru\`.
+
+## Публичные чтения
+
+| Метод | Путь | Что возвращает |
+|-------|------|----------------|
+| GET | \`/health\` | статус, версия, время |
+| GET | \`/agents\` | список агентов и порядок выполнения |
+| GET | \`/projects\` | redacted-список проектов |
+| GET | \`/projects/{id}\` | redacted-проект |
+| GET | \`/projects/{id}/report\` | отчёт с вердиктом и планом |
+| GET | \`/projects/{id}/panel\` | агрегаты покупательской панели |
+| GET | \`/calibration\` | бэктесты и метрики ошибки |
+| GET | \`/benchmarks\` | процентили по вертикалям |
+
+## Запись
+
+| Метод | Путь | Ограничение |
+|-------|------|-------------|
+| POST | \`/reality-check\` | 30 запросов в час с IP, тело 50-5000 символов |
+| POST | \`/projects\` | 10 запросов в час с IP, тело 20-5000 символов |
+| POST | \`/projects/{id}/validate\` | 10 запросов в час с IP |
+| POST | \`/calibration\` | только с заголовком \`X-FV-Write-Key\` |
+
+## Пример: reality check
+
+\`\`\`bash
+curl -X POST https://founder.r00m.ru/api/v1/reality-check \\
+  -H 'Content-Type: application/json' \\
+  -d '{"idea_text":"Подписка на матчу для домашних бариста в Торонто за $29 в месяц, доставка раз в неделю, аудитория офисные сотрудники 25-40 лет","vertical":"ecom_dtc"}'
+\`\`\`
+
+## Пример: создание проекта
+
+\`\`\`bash
+curl -X POST https://founder.r00m.ru/api/v1/projects \\
+  -H 'Content-Type: application/json' \\
+  -d '{"idea_text":"...","vertical":"saas_b2b","target_geography":"US"}'
+\`\`\`
+
+Ответ содержит только \`id\`, \`name: Project <id>\`, whitelist-поля и дату. Текст идеи не возвращается.
+
+## Коды ошибок
+
+- \`400\` - некорректное тело или длина.
+- \`403\` - нет write key.
+- \`404\` - проект или отчёт не найден.
+- \`429\` - превышен лимит.
+- \`500\` - внутренняя ошибка, детали не раскрываются.
+
+## Хранение
+
+Записи проектов, отчётов и сканов удаляются автоматически через 7 дней. Аудит-лог операций хранится 30 дней и не содержит IP или текст идей.
+`;
+const DOC_SECURITY = `# Безопасность и приватность
+
+## Что не хранится наружу
+
+Публичный API не возвращает текст идей и промпты. Метод \`redactProject()\` оставляет только UUID, короткое имя, вертикаль, статус, вердикт, балл и дату.
+
+## Что хранится
+
+- Проекты, отчёты и быстрые сканы - 7 дней, затем KV удаляет запись автоматически.
+- Аудит-лог - 30 дней; содержит действие, дату и хэш IP, но не сам IP и не текст идеи.
+- Калибровочные события - только после проверки секрета.
+
+## Защита браузера
+
+- CSP с nonce на каждом HTML-ответе; \`unsafe-inline\` и \`unsafe-eval\` запрещены.
+- Trusted Types включены для script-синков.
+- Дашборд не использует \`innerHTML\`, inline-обработчики, localStorage или eval.
+- \`frame-ancestors 'none'\`, \`X-Frame-Options: DENY\`, \`nosniff\`, \`Referrer-Policy: strict-origin-when-cross-origin\`.
+
+## Защита API
+
+- CORS только для своего домена.
+- Лимиты частоты по IP: 30/h для reality-check, 10/h для проектов и валидации.
+- Длина и перечисления полей ограничены.
+- Ошибки не раскрывают внутренние детали.
+
+## Сообщить об уязвимости
+
+Смотрите \`/.well-known/security.txt\`. Не публикуйте детали до исправления.
+
+## Ограничения
+
+Нет аутентификации пользователей. Публичный API открыт для чтения redacted-метаданных; запись ограничена лимитами, но не требует входа. Для производственного режима запланированы Turnstile или обязательный write key, а также жёсткий rate limiting.
+`;
+const DOC_FAQ = `# Частые вопросы
+
+## Это реальные покупатели?
+
+Нет. Панель состоит из симулированных персон. Она хороша для возражений, сегментов и формулировок, но не для прогноза конверсии. Buy rate читайте как верхнюю границу.
+
+## Почему вердикт нельзя подделать?
+
+Он вычисляется кодом из входных чисел. Если нет данных, результат - \`Incomplete\`, а не оптимистичная оценка. Модель не пишет финальный вердикт текстом.
+
+## Нужны ли API-ключи?
+
+Для демо-режима нет. Для реальных данных о конкурентах и рынке нужны ключи провайдеров. Все демо-значения помечены \`synthetic\`.
+
+## Где запущен сервис?
+
+На \`founder.r00m.ru\` через Cloudflare Worker с KV-хранилищем. Дашборд - \`/dashboard\`, документация - \`/docs\`.
+
+## Почему я не вижу текст своей идеи в таблице?
+
+Потому что он больше не отдаётся публичным API. В таблице виден только короткий ID проекта. Это защита от утечки чужих идей.
+
+## Можно ли удалить свои данные?
+
+Записи автоматически истекают через 7 дней. Принудительное удаление по запросу появится вместе с аутентификацией пользователей.
+
+## Это юридический или финансовый совет?
+
+Нет. Сервис показывает, что проверить и где. Разрешения, налоги и структуру подтверждает профи.
+
+## Где исходный код?
+
+https://github.com/homgorn/founder-validation
+`;
+const DOC_TROUBLESHOOTING = `# Устранение неполадок
+
+## Дашборд пустой или показывает демо-режим
+
+Проверьте \`GET https://founder.r00m.ru/health\`. Если ответа нет, сервис недоступен. Если дашборд помечен \`demo\`, API на том же домене не ответил - проверьте сеть и CSP в консоли браузера.
+
+## Ошибка 429
+
+Превышен лимит запросов в час с вашего IP. Подождите до конца часа или уменьшите частоту вызовов.
+
+## Ошибка 403 на записи калибровки
+
+Нужен заголовок \`X-FV-Write-Key\` с секретом \`CALIBRATION_WRITE_KEY\`. Пока секрет не установлен, запись запрещена по умолчанию.
+
+## Проект не найден (404)
+
+Записи проектов живут 7 дней. Возможно, срок истёк. Проверьте ID и создайте проект заново.
+
+## Страница выглядит без стилей
+
+Проверьте, что загружается \`/assets/site.css\` или \`/assets/dashboard.css\`. CSP разрешает \`style-src 'self'\`; внешние CDN-стили заблокированы намеренно.
+
+## Кнопки не реагируют
+
+Обновите страницу. Дашборд использует event listener, назначаемые после загрузки скрипта. Проверьте консоль на CSP-ошибки.
+
+## Где посмотреть логи
+
+Вслужебном разделах: \`/api/v1/audit\` доступен только с write key и содержит действия без персональных данных.
 `;
 const DESIGN_MD = `# Founder Validation - дизайн-система сайта
 
@@ -1133,8 +1704,12 @@ const WIKI_INDEX_MD = `# Wiki index - Founder Validation Service
 - \`design.md\` - дизайн-система сайта и дашборда
 - \`skill.md\` - правила реализации интерфейса
 - \`llms.txt\` - LLM-индекс сервиса
+- \`SECURITY_PLAN.md\` - план безопасности по фазам
 - \`security_best_practices_report.md\` - аудит безопасности
+- \`docs/\` - документация для пользователей и MD-близнецы
 - \`founder-skill-threat-model.md\` - модель угроз
+- \`QA_REPORT.md\` - скриншоты и проверка страниц
+- \`screenshots/\` - desktop и mobile все публичные страницы
 - \`backlog/SDD/\` - spec, тикеты, ADR
 `;
 const LLMS_TXT = `# Founder Validation Service
@@ -1170,6 +1745,14 @@ const LLMS_TXT = `# Founder Validation Service
 
 ## Docs
 
+- [docs](https://founder.r00m.ru/docs) - документация для пользователей (GitDocs style)
+- [overview.md](https://founder.r00m.ru/docs/overview.md) - обзор сервиса
+- [quickstart.md](https://founder.r00m.ru/docs/quickstart.md) - быстрый старт
+- [dashboard.md](https://founder.r00m.ru/docs/dashboard.md) - руководство по дашборду
+- [api.md](https://founder.r00m.ru/docs/api.md) - API reference
+- [security.md](https://founder.r00m.ru/docs/security.md) - безопасность и приватность
+- [faq.md](https://founder.r00m.ru/docs/faq.md) - частые вопросы
+- [troubleshooting.md](https://founder.r00m.ru/docs/troubleshooting.md) - устранение неполадок
 - [design.md](https://founder.r00m.ru/design.md) - дизайн-система и токены
 - [skill.md](https://founder.r00m.ru/skill.md) - правила реализации интерфейса
 - [wiki/INDEX.md](https://founder.r00m.ru/wiki/INDEX.md) - индекс знаний
@@ -1235,12 +1818,15 @@ function nonce() {
 function html(body, status = 200, request = null) {
   const n = nonce();
   // CSP с nonce: разрешаем только наш статический inline-скрипт, без unsafe-inline/unsafe-eval.
-  const csp = "default-src 'self'; script-src 'nonce-" + n + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+  const csp = "default-src 'self'; script-src 'nonce-" + n + "'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests";
   const out = body.replace(/<script(?![^>]*\bnonce=)/g, '<script nonce="' + n + '"');
   return new Response(out, { status, headers: { ...corsFor(request), 'content-type': 'text/html; charset=utf-8', 'Content-Security-Policy': csp } });
 }
 function md(body, status = 200, request = null) {
   return new Response(body, { status, headers: { ...corsFor(request), 'content-type': 'text/markdown; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" } });
+}
+function css(body, status = 200, request = null) {
+  return new Response(body, { status, headers: { ...corsFor(request), 'content-type': 'text/css; charset=utf-8', 'Content-Security-Policy': "default-src 'none'" } });
 }
 function clientIp(request) {
   return request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
@@ -1270,8 +1856,21 @@ async function kvGet(env, key) {
   const raw = await env.FV_DATA.get(key);
   return raw ? JSON.parse(raw) : null;
 }
-async function kvPut(env, key, value) {
-  await env.FV_DATA.put(key, JSON.stringify(value));
+async function kvPut(env, key, value, ttlSeconds = null) {
+  const opts = ttlSeconds ? { expirationTtl: ttlSeconds } : {};
+  await env.FV_DATA.put(key, JSON.stringify(value), opts);
+}
+async function audit(env, request, action) {
+  const day = new Date().toISOString().slice(0, 10);
+  const entry = { action, day, actor: 'ip-' + hash(clientIp(request)).toString(16), at: new Date().toISOString() };
+  const key = 'audit:' + day + ':' + uuid();
+  await kvPut(env, key, entry, 30 * 86400);
+}
+async function listAudit(env) {
+  const list = await env.FV_DATA.list({ prefix: 'audit:' });
+  const out = [];
+  for (const k of list.keys) { const e = await kvGet(env, k.name); if (e) out.push(e); }
+  return out.slice(-100);
 }
 
 function redactProject(p) {
@@ -1313,10 +1912,27 @@ async function handle(request, env) {
 
   if (path === '/' || path === '/index.html') return H(LANDING_HTML);
   if (path === '/dashboard' || path === '/dashboard.html') return H(DASHBOARD_HTML);
+  if (path === '/favicon.svg' || path === '/favicon.ico') {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#065f46"/><text x="16" y="22" font-family="sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">F</text></svg>';
+    return new Response(svg, { status: 200, headers: { ...corsFor(request), 'content-type': 'image/svg+xml', 'Content-Security-Policy': "default-src 'none'" } });
+  }
+  if (path === '/assets/site.css') return css(SITE_CSS, 200, request);
+  if (path === '/assets/dashboard.css') return css(DASH_CSS, 200, request);
+  if (path === '/assets/docs.css') return css(DOCS_CSS, 200, request);
+  if (path === '/docs' || path === '/docs/') return H(DOCS_HTML);
+  if (path === '/docs/overview.md') return M(DOC_OVERVIEW);
+  if (path === '/docs/quickstart.md') return M(DOC_QUICKSTART);
+  if (path === '/docs/dashboard.md') return M(DOC_DASHBOARD);
+  if (path === '/docs/api.md') return M(DOC_API);
+  if (path === '/docs/security.md') return M(DOC_SECURITY);
+  if (path === '/docs/faq.md') return M(DOC_FAQ);
+  if (path === '/docs/troubleshooting.md') return M(DOC_TROUBLESHOOTING);
   if (path === '/design.md') return M(DESIGN_MD);
   if (path === '/skill.md') return M(SKILL_MD);
   if (path === '/wiki/INDEX.md') return M(WIKI_INDEX_MD);
   if (path === '/llms.txt') return M(LLMS_TXT);
+  if (path === '/.well-known/security.txt') return M('Contact: mailto:admin@r00m.ru\nExpires: 2027-11-30T00:00:00Z\nPreferred-Languages: ru, en\nCanonical: https://founder.r00m.ru/.well-known/security.txt\n');
+  if (path === '/robots.txt') return M('User-agent: *\nAllow: /\nAllow: /docs\nDisallow: /api/\nSitemap: https://founder.r00m.ru/sitemap.xml\n');
   if (path === '/health' || path === '/api/v1/health')
     return J({ status: 'healthy', version: '0.2.0', service: 'founder-validation', edge: 'cloudflare-worker', time: new Date().toISOString() });
   if (path === '/api/v1/agents')
@@ -1337,7 +1953,8 @@ async function handle(request, env) {
       leverage_points: ['Test price with a paid landing page', 'Interview 10 target buyers'],
       scan_id: id, expires_at: new Date(Date.now() + 7 * 864e5).toISOString(), synthetic: true,
     };
-    await kvPut(env, 'scan:' + id, result);
+    await kvPut(env, 'scan:' + id, result, 7 * 86400);
+    await audit(env, request, 'reality-check');
     return J(result, 201);
   }
 
@@ -1354,7 +1971,8 @@ async function handle(request, env) {
       founder_context: body.founder_context || {}, status: 'draft',
       created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
     };
-    await kvPut(env, 'project:' + p.id, p);
+    await kvPut(env, 'project:' + p.id, p, 7 * 86400);
+    await audit(env, request, 'project-create');
     return J(redactProject(p), 201);
   }
   if (path === '/api/v1/projects' && method === 'GET') {
@@ -1388,8 +2006,9 @@ async function handle(request, env) {
         created_at: new Date().toISOString(),
       };
       p.status = 'completed'; p.updated_at = new Date().toISOString();
-      await kvPut(env, 'project:' + id, p);
-      await kvPut(env, 'report:' + id, report);
+      await kvPut(env, 'project:' + id, p, 7 * 86400);
+      await kvPut(env, 'report:' + id, report, 7 * 86400);
+      await audit(env, request, 'validate:' + id.slice(0, 8));
       return J(report, 201);
     }
     if (action === 'report') {
@@ -1411,6 +2030,11 @@ async function handle(request, env) {
     }
   }
 
+  if (path === '/api/v1/audit' && method === 'GET') {
+    if (!env.CALIBRATION_WRITE_KEY || request.headers.get('X-FV-Write-Key') !== env.CALIBRATION_WRITE_KEY)
+      return J({ error: 'Write key required' }, 403);
+    return J({ events: await listAudit(env), note: 'No raw IP or user text stored' });
+  }
   if (path === '/api/v1/calibration' && method === 'GET') {
     const real = await kvGet(env, 'calibration:events') || [];
     return J({
@@ -1428,6 +2052,7 @@ async function handle(request, env) {
     const events = await kvGet(env, 'calibration:events') || [];
     events.push({ ...body, recorded_at: new Date().toISOString(), synthetic: false });
     await kvPut(env, 'calibration:events', events);
+    await audit(env, request, 'calibration-write');
     return J({ ok: true, total: events.length }, 201);
   }
   if (path === '/api/v1/benchmarks')

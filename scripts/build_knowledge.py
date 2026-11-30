@@ -112,8 +112,12 @@ def main():
         "- `design.md` - дизайн-система сайта и дашборда",
         "- `skill.md` - правила реализации интерфейса",
         "- `llms.txt` - LLM-индекс сервиса",
+        "- `SECURITY_PLAN.md` - план безопасности по фазам",
         "- `security_best_practices_report.md` - аудит безопасности",
+        "- `docs/` - документация для пользователей и MD-близнецы",
         "- `founder-skill-threat-model.md` - модель угроз",
+        "- `QA_REPORT.md` - скриншоты и проверка страниц",
+        "- `screenshots/` - desktop и mobile все публичные страницы",
         "- `backlog/SDD/` - spec, тикеты, ADR",
     ]
     (WIKI / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

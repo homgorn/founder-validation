@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Документация Founder Validation: быстрый старт, дашборд, API, безопасность и устранение неполадок.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Документация Founder Validation</title>
+<link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/"><i>F</i> Founder Validation <span class="cs42042562">/ docs</span></a>
+  <nav><a href="/">Сайт</a><a href="/dashboard">Дашборд</a><a href="/llms.txt">LLM-индекс</a><a class="btn primary" href="#quickstart">Начать</a></nav>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <h4>Документация</h4>
+    <a href="#overview" class="active">Обзор</a>
+    <a href="#quickstart">Быстрый старт</a>
+    <a href="#dashboard">Дашборд</a>
+    <a href="#api">API</a>
+    <a href="#security">Безопасность</a>
+    <a href="#faq">FAQ</a>
+    <a href="#troubleshooting">Неполадки</a>
+    <h4 class="cs104594490">Markdown</h4>
+    <a class="md" href="/docs/overview.md">overview.md</a>
+    <a class="md" href="/docs/quickstart.md">quickstart.md</a>
+    <a class="md" href="/docs/dashboard.md">dashboard.md</a>
+    <a class="md" href="/docs/api.md">api.md</a>
+    <a class="md" href="/docs/security.md">security.md</a>
+    <a class="md" href="/docs/faq.md">faq.md</a>
+  </aside>
+
+  <main class="content">
+    <section id="overview">
+      <h1>Документация Founder Validation</h1>
+      <div class="answer"><p>Founder Validation проверяет бизнес-идею десятью агентами и публикует калибровку с человеческим потолком. Начните с быстрого старта, затем изучите дашборд, API и правила безопасности. Версия документации: 2026-11-30.</p></div>
+      <p>Сервис доступен на <code>founder.r00m.ru</code>. Документация построена по принципам GitDocs: каждый раздел имеет короткую HTML-страницу и MD-близнец для агентов и LLM.</p>
+      <div class="grid">
+        <div class="card"><h3>Для основателя</h3><p>Опишите идею абзацем, получите вердикт 0-100, возражения покупателей и план на 30 дней.</p></div>
+        <div class="card"><h3>Для разработчика</h3><p>Используйте REST API и MCP-индекс, чтобы встроить проверку в свой рабочий процесс.</p></div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Быстрый старт</h2>
+      <p>Откройте <a href="/dashboard">дашборд</a>, выберите «Проекты» и заполните форму. Текст идеи должен быть от 20 до 5000 символов.</p>
+      <div class="card">
+        <h3>Минимальный пример</h3>
+        <pre><code>curl -X POST https://founder.r00m.ru/api/v1/reality-check \
+  -H 'Content-Type: application/json' \
+  -d '{"idea_text":"Подписка на матчу для бариста в Торонто за $29 в месяц, доставка раз в неделю, аудитория 25-40 лет","vertical":"ecom_dtc"}'</code></pre>
+      </div>
+      <p>После создания проекта откройте «Пайплайн» и посмотрите статусы агентов. <a class="md" href="/docs/quickstart.md">Полная инструкция →</a></p>
+    </section>
+
+    <section id="dashboard">
+      <h2>Дашборд</h2>
+      <p>Шесть экранов: обзор, проекты, пайплайн, калибровка, бенчмарки и здоровье. В таблице проектов виден только короткий ID - текст идей не показывается намеренно.</p>
+      <div class="note">Клавиатура: Tab перемещает фокус, Enter и Space активируют кнопки. Фокус всегда виден.</div>
+      <p><a class="md" href="/docs/dashboard.md">Руководство по дашборду →</a></p>
+    </section>
+
+    <section id="api">
+      <h2>API</h2>
+      <table>
+        <tr><th>Метод</th><th>Путь</th><th>Назначение</th></tr>
+        <tr><td>GET</td><td><code>/api/v1/health</code></td><td>Состояние сервиса</td></tr>
+        <tr><td>GET</td><td><code>/api/v1/agents</code></td><td>Список агентов</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/reality-check</code></td><td>Быстрая оценка</td></tr>
+        <tr><td>POST</td><td><code>/api/v1/projects</code></td><td>Создать проект</td></tr>
+        <tr><td>GET</td><td><code>/api/v1/calibration</code></td><td>Публичные бэктесты</td></tr>
+      </table>
+      <p><a class="md" href="/docs/api.md">Полный API reference →</a></p>
+    </section>
+
+    <section id="security">
+      <h2>Безопасность и приватность</h2>
+      <p>Текст идей не отдаётся публичным API. Записи проектов автоматически удаляются через 7 дней. CSP с nonce, Trusted Types иограничительный CORS защищают интерфейс.</p>
+      <div class="card">
+        <h3>Что важно знать</h3>
+        <p>Нет аутентификации пользователей; запись ограничена лимитами частоты. Для сообщения об уязвимости смотрите <code>/.well-known/security.txt</code>.</p>
+      </div>
+      <p><a class="md" href="/docs/security.md">Политика безопасности →</a></p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="card"><h3>Это реальные покупатели?</h3><p>Нет. Панель симулированная; она находит возражения, но не предсказывает конверсию.</p></div>
+      <div class="card"><h3>Можно ли удалить данные?</h3><p>Записи истекают через 7 дней. Принудительное удаление появится вместе с аутентификацией.</p></div>
+      <p><a class="md" href="/docs/faq.md">Все вопросы →</a></p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Устранение неполадок</h2>
+      <p>Если дашборд пуст, проверьте <code>/health</code>. Ошибка 429 означает превышение лимита, 403 - отсутствие write key, 404 - истёкший проект.</p>
+      <p><a class="md" href="/docs/troubleshooting.md">Полный список →</a></p>
+    </section>
+
+    <div class="foot">Founder Validation Service · документация обновлена 2026-11-30 · <a href="/llms.txt">llms.txt</a></div>
+  </main>
+</div>
+
+<script>
+  const links = Array.from(document.querySelectorAll('.side a[href^="#"]'));
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin: '-20% 0px -70% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

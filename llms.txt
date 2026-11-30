@@ -31,6 +31,14 @@
 
 ## Docs
 
+- [docs](https://founder.r00m.ru/docs) - документация для пользователей (GitDocs style)
+- [overview.md](https://founder.r00m.ru/docs/overview.md) - обзор сервиса
+- [quickstart.md](https://founder.r00m.ru/docs/quickstart.md) - быстрый старт
+- [dashboard.md](https://founder.r00m.ru/docs/dashboard.md) - руководство по дашборду
+- [api.md](https://founder.r00m.ru/docs/api.md) - API reference
+- [security.md](https://founder.r00m.ru/docs/security.md) - безопасность и приватность
+- [faq.md](https://founder.r00m.ru/docs/faq.md) - частые вопросы
+- [troubleshooting.md](https://founder.r00m.ru/docs/troubleshooting.md) - устранение неполадок
 - [design.md](https://founder.r00m.ru/design.md) - дизайн-система и токены
 - [skill.md](https://founder.r00m.ru/skill.md) - правила реализации интерфейса
 - [wiki/INDEX.md](https://founder.r00m.ru/wiki/INDEX.md) - индекс знаний
